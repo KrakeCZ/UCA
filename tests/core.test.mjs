@@ -1,0 +1,13 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {allocate,setShare,transfer,generate,fitAndTest,run,ensemble,normalizedTime} from '../lab/core.mjs';
+const config={seed:42,n:240,persistence:.9,noise:.1,cost:.01};
+test('original exact composition',()=>assert.deepEqual(allocate([33,33,33,1]),[3300,3300,3300,100]));
+test('zero weights',()=>assert.equal(allocate([0,0,0]).reduce((a,b)=>a+b),10000));
+test('reallocation boundaries',()=>{for(const p of [[3300,3300,3300,100],[10000,0,0,0],[1,1,1,9997],[5000,5000]])for(let i=0;i<p.length;i++)for(const v of [0,1,3333,10000]){const a=setShare(p,i,v);assert.equal(a[i],v);assert.equal(a.reduce((a,b)=>a+b,0),10000);assert.ok(a.every(x=>x>=0))}});
+test('transfer',()=>{assert.deepEqual(transfer([3300,3300,3300,100],1,3,200),[3300,3100,3300,300]);assert.throws(()=>transfer([3300,3300,3300,100],3,1,200))});
+test('invalid inputs',()=>{assert.throws(()=>allocate([NaN,1]));assert.throws(()=>run({...config,persistence:1.2}));assert.throws(()=>normalizedTime(1,0,1))});
+test('determinism',()=>assert.deepEqual(run(config),run(config)));
+test('no test leakage during fit',()=>{const a=generate(config),x=fitAndTest(a),y=fitAndTest(a.map((v,i)=>i<x.split?v:1-v));assert.deepEqual(x.best,y.best);assert.equal(x.baseline,y.baseline)});
+test('bounded probabilities',()=>{const a=run(config);assert.equal(a.points.length,96);for(const p of a.points)for(const k of ['prediction','baseline','baseLoss','memoryLoss'])assert.ok(p[k]>=0&&p[k]<=1)});
+test('cost can reverse model comparison',()=>{const a=run({...config,cost:0}),b=run({...config,cost:1});assert.equal(a.delta,b.delta);assert.ok(Math.abs(a.net-b.net-1)<1e-12);assert.ok(b.net<0)});
+test('ensemble reproducibility',()=>{const a=ensemble(config,32);assert.deepEqual(a,ensemble(config,32));assert.equal(a.results.length,32);assert.ok(a.winRate>=0&&a.winRate<=1)});
+test('time scale invariance',()=>assert.deepEqual(normalizedTime(24,12,2),normalizedTime(86400,43200,2/3600)));
