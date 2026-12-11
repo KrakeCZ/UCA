@@ -1,6 +1,6 @@
 # UCA — Univerzální kódový atlas / OSVÍCENÍ Research Lab
 
-**Verze 0.2.0 – výzkumný prototyp.** Původní web v0.1 je zachován, nová laboratoř je v `lab/`. Veřejný web: https://krakecz.github.io/UCA/ ; nová laboratoř: https://krakecz.github.io/UCA/lab/ .
+**Verze 0.4.0 – výzkumný prototyp.** Původní web v0.1 je zachován, nová laboratoř je v `lab/`. Veřejný web: https://krakecz.github.io/UCA/ ; nová laboratoř: https://krakecz.github.io/UCA/lab/ .
 
 ## Lokální spuštění
 
@@ -16,7 +16,9 @@ Otevři http://127.0.0.1:8000/lab/ .
 ## Struktura
 
 - `index.html`: původní aplikace v0.1 s odkazem na nový modul
-- `lab/`: nový model dne, reverzní inference a normalizovaný čas
+- `lab/`: časový rozpočet, EXP-002 až EXP-005; relativní čas, vícečasová paměť a kauzální identifikace
+- `research/EXP-005.md`: protokol kauzálního benchmarku
+- `research/KNOWLEDGE-VERIFICATION.md`: pravidla ověřování poznání a řízené revize metod
 - `research/evidence.json`: výběrová evidence, omezení, zdroje
 - `research/PROTOCOL.md`: 10 kroků výzkumu a metodika
 - `research/exp002-results.json`: reprodukovatelné syntetické výsledky
