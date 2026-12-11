@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UCA | EXP-005 – Kauzální identifikace</title><link rel="stylesheet" href="lab.css"></head><body>
+<header><a class="brand" href="./">◎ UCA <small>2² / RESEARCH LAB</small></a><span>EXP-005 / 1.0</span></header>
+<nav aria-label="Navigace"><a href="./">Laboratoř</a><a href="memory.html">EXP-004</a><a href="../research/EXP-005.md">Protokol</a><a href="../research/KNOWLEDGE-VERIFICATION.md">Ověřování poznání</a></nav>
+<main><section class="hero"><p class="eyebrow">CAUSAL IDENTIFICATION · SYNTHETIC BENCHMARK</p><h1>Stejný výsledek, jiná příčina.</h1><p>Dva předem známé modely poskytují totožné pasivní pozorování. Odstranění modelového vnějšího vstupu je může rozlišit. Jde o výpočetní demonstraci, nikoli klinický ani biologický experiment.</p></section>
+<section class="split"><div class="card"><h2>Parametry</h2><form id="parameters">
+<label for="tau">Časová konstanta τ</label><input id="tau" type="number" min="1" max="100" step="1" value="15" required>
+<label for="b">Přetrvávající stav b</label><input id="b" type="number" min="0" max="1" step=".01" value=".30" required>
+<label for="stop">Čas odstranění vstupu</label><input id="stop" type="number" min="0" max="100" step="1" value="40" required>
+<label for="sigma">Směrodatná odchylka šumu σ</label><input id="sigma" type="number" min="0" max="1" step=".01" value=".15" required>
+<label for="seed">Seed</label><input id="seed" type="number" min="0" max="4294967295" step="1" value="42" required>
+<div class="toolbar" style="margin-top:1rem"><button type="submit" class="primary">Spustit 2 048 simulací</button><button type="button" id="reset">Obnovit</button><button type="button" id="export" disabled>Export JSON</button></div>
+<p class="small">512 běhů na model v každém ze dvou režimů; čas v modelových jednotkách.</p><p id="status" role="status" aria-live="polite"></p></form></div>
+<div class="card"><h2>Odezvy systému</h2><label><input id="active" type="checkbox" checked> Zobrazit intervenci</label><div id="chart"></div><p><span style="color:#8eabff">● Vnitřní mechanismus</span> &nbsp; <span style="color:#70dfc2">● Vnější mechanismus</span></p><p id="summary" class="small"></p></div></section>
+<section class="card"><h2>Výsledky klasifikace</h2><div class="metrics" id="metrics"></div><p>Teoretická přesnost je optimální pro dvě stejně pravděpodobné hypotézy se známými parametry a nezávislým Gaussovským šumem. Shody dostávají polovinu bodu; při nulovém šumu se KL divergence nevypočítává.</p></section>
+<section class="card"><h2>Jak výsledky interpretovat</h2><p>Pasivní shoda predikcí nedovoluje vybrat mechanismus. Intervence zde záměrně působí pouze na vnější mechanismus; správnost tohoto předpokladu by se v reálném výzkumu musela ověřit. Parametry nejsou odhady z biologických dat a výsledky nepředpovídají individuální zdraví, paměť ani délku života.</p><p><a href="../research/EXP-005.md">Úplná metodika a reprodukce</a> · <a href="../research/KNOWLEDGE-VERIFICATION.md">Výzkumný cyklus UCA</a></p></section></main>
+<footer>UCA 0.4 · Otevřený výzkumný prototyp · Výpočty probíhají lokálně v prohlížeči.</footer>
+<script type="module">
+import {experiment,predict} from './exp005.mjs';
+const $=id=>document.getElementById(id);
+const defaults={tau:15,b:.3,stop:40,sigma:.15,seed:42};
+const pct=x=>(100*x).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' %';
+const fmt=x=>x===null?'nedefinováno':Number(x).toLocaleString('cs-CZ',{maximumFractionDigits:4});
+let saved=null;
+function metric(label,value){const d=document.createElement('div'),s=document.createElement('span'),b=document.createElement('strong');d.className='metric';s.textContent=label;b.textContent=value;d.append(s,b);return d}
+function draw(){if(!saved)return;const c=saved.config,active=$('active').checked;const r=active?saved.intervention:saved.passive;const x=t=>42+520*t/100,y=v=>224-190*v;let svg='';
+for(const v of [0,.25,.5,.75,1])svg+='<line x1="42" x2="562" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#304156"/><text x="35" y="'+(y(v)+4)+'" fill="currentColor" text-anchor="end" font-size="12">'+v+'</text>';
+for(const t of [0,20,40,60,80,100])svg+='<text x="'+x(t)+'" y="243" fill="currentColor" text-anchor="middle" font-size="12">'+t+'</text>';
+for(const [kind,color,dash] of [['internal','#8eabff','6 4'],['external','#70dfc2','none']]){svg+='<polyline fill="none" stroke="'+color+'" stroke-width="2.8" stroke-dasharray="'+dash+'" points="'+Array.from({length:201},(_,i)=>x(i/2)+','+y(predict(i/2,kind,c,active))).join(' ')+'"/>'}
+if(active)svg+='<line x1="'+x(c.stop)+'" x2="'+x(c.stop)+'" y1="25" y2="224" stroke="#e5b46d" stroke-dasharray="4 4"/>';
+$('chart').innerHTML='<svg viewBox="0 0 600 270" style="width:100%" role="img" aria-label="Dvě predikce normalizované odezvy v čase">'+svg+'<text x="302" y="263" fill="currentColor" text-anchor="middle" font-size="12">Modelový čas</text></svg>';
+$('summary').textContent=(active?'Intervence':'Pasivní pozorování')+': vzdálenost predikcí na 11 měřených bodech D² = '+fmt(r.distanceSquared)+'.';
+}
+function run(){if(!$('parameters').reportValidity())return;try{const c=Object.fromEntries(Object.keys(defaults).map(id=>[id,$(id).valueAsNumber]));const r=experiment(c,512);saved=r;const p=r.passive,i=r.intervention;$('metrics').replaceChildren(metric('Pasivní – simulace',pct(p.accuracy)),metric('Intervence – simulace',pct(i.accuracy)),metric('Pasivní – teorie',pct(p.expectedAccuracy)),metric('Intervence – teorie',pct(i.expectedAccuracy)),metric('KL po intervenci (nat)',fmt(i.klNats)),metric('Celkem simulací',fmt(p.trials+i.trials)));draw();$('export').disabled=false;$('status').textContent='Výpočet dokončen. Hodnoty odpovídají poslednímu spuštění.'}catch(e){$('status').textContent='Chyba: '+e.message}}
+$('parameters').addEventListener('submit',e=>{e.preventDefault();run()});
+$('parameters').addEventListener('input',()=>{$('status').textContent='Parametry změněny. Spusť nový výpočet.'});
+$('active').addEventListener('change',draw);
+$('reset').addEventListener('click',()=>{for(const [id,value] of Object.entries(defaults))$(id).value=value;$('active').checked=true;run()});
+$('export').addEventListener('click',()=>{if(!saved)return;const u=URL.createObjectURL(new Blob([JSON.stringify(saved,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='UCA-EXP-005.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)});
+run();
+</script></body></html>
