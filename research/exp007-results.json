@@ -1,0 +1,279 @@
+{
+  "synthetic": [
+    {
+      "version": "EXP-007/1.0",
+      "synthetic": true,
+      "config": {
+        "angle": 0,
+        "nTrain": 8,
+        "nValidation": 8,
+        "repeats": 128,
+        "seed": 42
+      },
+      "repeats": 128,
+      "models": {
+        "sourceOnly": {
+          "mse": 0.2607004272417861,
+          "negativeTransferRate": 0.0234375
+        },
+        "targetOnly": {
+          "mse": 0.5579120208030804,
+          "negativeTransferRate": 0
+        },
+        "transfer": {
+          "mse": 0.2787638927460576,
+          "negativeTransferRate": 0.0390625
+        },
+        "gated": {
+          "mse": 0.2974856789643724,
+          "negativeTransferRate": 0.015625
+        }
+      },
+      "selectedTransferRate": 0.8515625
+    },
+    {
+      "version": "EXP-007/1.0",
+      "synthetic": true,
+      "config": {
+        "angle": 90,
+        "nTrain": 8,
+        "nValidation": 8,
+        "repeats": 128,
+        "seed": 42
+      },
+      "repeats": 128,
+      "models": {
+        "sourceOnly": {
+          "mse": 2.2312195462079316,
+          "negativeTransferRate": 1
+        },
+        "targetOnly": {
+          "mse": 0.5515041942206935,
+          "negativeTransferRate": 0
+        },
+        "transfer": {
+          "mse": 0.6303703490099762,
+          "negativeTransferRate": 0.59375
+        },
+        "gated": {
+          "mse": 0.5598994224870255,
+          "negativeTransferRate": 0.1640625
+        }
+      },
+      "selectedTransferRate": 0.359375
+    },
+    {
+      "version": "EXP-007/1.0",
+      "synthetic": true,
+      "config": {
+        "angle": 180,
+        "nTrain": 8,
+        "nValidation": 8,
+        "repeats": 128,
+        "seed": 42
+      },
+      "repeats": 128,
+      "models": {
+        "sourceOnly": {
+          "mse": 4.250769115233656,
+          "negativeTransferRate": 1
+        },
+        "targetOnly": {
+          "mse": 0.5650713410240534,
+          "negativeTransferRate": 0
+        },
+        "transfer": {
+          "mse": 0.760483419791359,
+          "negativeTransferRate": 0.828125
+        },
+        "gated": {
+          "mse": 0.567081421780251,
+          "negativeTransferRate": 0.046875
+        }
+      },
+      "selectedTransferRate": 0.1015625
+    }
+  ],
+  "biological": {
+    "version": "EXP-007/1.0",
+    "synthetic": false,
+    "config": {
+      "nTrain": 12,
+      "nValidation": 12,
+      "repeats": 64,
+      "seed": 42
+    },
+    "usableRows": 342,
+    "trainYears": [
+      2007,
+      2008
+    ],
+    "testYear": 2009,
+    "units": "MSE in kg² (mass centered/scaled by 1000 g); repeated splits share a fixed test year.",
+    "pairs": [
+      {
+        "source": "Adelie",
+        "target": "Chinstrap",
+        "sourceN": 99,
+        "targetPool": 44,
+        "testN": 24,
+        "repeats": 64,
+        "models": {
+          "sourceOnly": {
+            "mse": 0.5351277542706618,
+            "negativeTransferRate": 1
+          },
+          "targetOnly": {
+            "mse": 0.07259235444838393,
+            "negativeTransferRate": 0
+          },
+          "transfer": {
+            "mse": 0.0785406129553593,
+            "negativeTransferRate": 0.625
+          },
+          "gated": {
+            "mse": 0.0722305791799218,
+            "negativeTransferRate": 0.328125
+          }
+        },
+        "selectedTransferRate": 0.609375
+      },
+      {
+        "source": "Adelie",
+        "target": "Gentoo",
+        "sourceN": 99,
+        "targetPool": 80,
+        "testN": 43,
+        "repeats": 64,
+        "models": {
+          "sourceOnly": {
+            "mse": 0.5685627805662963,
+            "negativeTransferRate": 1
+          },
+          "targetOnly": {
+            "mse": 0.10139197465192931,
+            "negativeTransferRate": 0
+          },
+          "transfer": {
+            "mse": 0.10099606477509722,
+            "negativeTransferRate": 0.609375
+          },
+          "gated": {
+            "mse": 0.0992005943886812,
+            "negativeTransferRate": 0.453125
+          }
+        },
+        "selectedTransferRate": 0.828125
+      },
+      {
+        "source": "Chinstrap",
+        "target": "Adelie",
+        "sourceN": 44,
+        "targetPool": 99,
+        "testN": 52,
+        "repeats": 64,
+        "models": {
+          "sourceOnly": {
+            "mse": 0.1743416370415892,
+            "negativeTransferRate": 0.8125
+          },
+          "targetOnly": {
+            "mse": 0.1480494428298513,
+            "negativeTransferRate": 0
+          },
+          "transfer": {
+            "mse": 0.13123170136027149,
+            "negativeTransferRate": 0.234375
+          },
+          "gated": {
+            "mse": 0.135826281698126,
+            "negativeTransferRate": 0.125
+          }
+        },
+        "selectedTransferRate": 0.71875
+      },
+      {
+        "source": "Chinstrap",
+        "target": "Gentoo",
+        "sourceN": 44,
+        "targetPool": 80,
+        "testN": 43,
+        "repeats": 64,
+        "models": {
+          "sourceOnly": {
+            "mse": 1.139834427217623,
+            "negativeTransferRate": 1
+          },
+          "targetOnly": {
+            "mse": 0.10139197465192931,
+            "negativeTransferRate": 0
+          },
+          "transfer": {
+            "mse": 0.10409834316385123,
+            "negativeTransferRate": 0.703125
+          },
+          "gated": {
+            "mse": 0.09909692289528448,
+            "negativeTransferRate": 0.296875
+          }
+        },
+        "selectedTransferRate": 0.5625
+      },
+      {
+        "source": "Gentoo",
+        "target": "Adelie",
+        "sourceN": 80,
+        "targetPool": 99,
+        "testN": 52,
+        "repeats": 64,
+        "models": {
+          "sourceOnly": {
+            "mse": 0.3136404164121651,
+            "negativeTransferRate": 1
+          },
+          "targetOnly": {
+            "mse": 0.1480494428298513,
+            "negativeTransferRate": 0
+          },
+          "transfer": {
+            "mse": 0.16205198295137352,
+            "negativeTransferRate": 0.734375
+          },
+          "gated": {
+            "mse": 0.16120806395730153,
+            "negativeTransferRate": 0.546875
+          }
+        },
+        "selectedTransferRate": 0.734375
+      },
+      {
+        "source": "Gentoo",
+        "target": "Chinstrap",
+        "sourceN": 80,
+        "targetPool": 44,
+        "testN": 24,
+        "repeats": 64,
+        "models": {
+          "sourceOnly": {
+            "mse": 1.341923540732059,
+            "negativeTransferRate": 1
+          },
+          "targetOnly": {
+            "mse": 0.07259235444838393,
+            "negativeTransferRate": 0
+          },
+          "transfer": {
+            "mse": 0.09450315189781758,
+            "negativeTransferRate": 0.859375
+          },
+          "gated": {
+            "mse": 0.08153096343551763,
+            "negativeTransferRate": 0.4375
+          }
+        },
+        "selectedTransferRate": 0.53125
+      }
+    ]
+  },
+  "checks": 86
+}
