@@ -1,27 +1,371 @@
 [
-{"id":"E01","year":2026,"title":"ATUS 2025 – Table 1","type":"Oficiální statistika BLS","url":"https://www.bls.gov/news.release/atus.t01.htm","claim":"Čas hlavních aktivit v populaci USA 15+. Referenční scénář používá spánek, jídlo, osobní péči a dopočtený zbytek.","limitation":"Průměr celé populace není ideální den; dynamický odkaz může být později aktualizován."},
-{"id":"E02","year":2026,"title":"OECD Time Use Database","type":"Databáze; datum rešerše","url":"https://www.oecd.org/en/data/datasets/time-use-database.html","claim":"Mezinárodní srovnání časových aktivit.","limitation":"Různé roky, věkové skupiny a metodiky."},
-{"id":"E03","year":2026,"title":"Eurostat – Time spent in the main activity","type":"Databáze; datum rešerše","url":"https://doi.org/10.2908/tus_20period","claim":"Evropské časové deníky a členění aktivit.","limitation":"Rozlišovat účastníky a celou populaci."},
-{"id":"E04","year":2025,"title":"Tomova et al. – A comparison of methods for analysing compositional data with fixed and variable totals","type":"Metodologická simulace","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC12004694/","claim":"Časové alokace mají fixní součet; porovnání statistických metod.","limitation":"Výsledky závisí na parametrizaci; CoDA není automaticky jediná metoda."},
-{"id":"E05","year":2026,"title":"Sutin et al. – Purpose in life and mortality","type":"Metaanalýza","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC13370182/","claim":"25 vzorků, 488 765 účastníků; souhrnný HR 0,76, 95% CI 0,70–0,83.","limitation":"Observační asociace, značná heterogenita; ne kauzální důkaz."},
-{"id":"E06","year":2025,"title":"VanderWeele et al. – Global Flourishing Study","type":"Profil longitudinální studie","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC12165845/","claim":"Více než 200 tisíc účastníků, 22 zemí, více dimenzí prospívání.","limitation":"Kultury a konstrukty se liší; nepoužívat jako skóre hodnoty člověka."},
-{"id":"E07","year":2026,"title":"Rajan et al. – Molecular pathways for learning in the single-cell Stentor coeruleus","type":"Primární experiment","url":"https://www.cell.com/current-biology/fulltext/S0960-9822(26)00428-8","claim":"Výzkum habituace a molekulárních procesů v jednobuněčném protistovi.","limitation":"Nedokazuje subjektivní vědomí ani obecnou inteligenci."},
-{"id":"E08","year":2026,"title":"A quantitative portrait of habituation in Stentor coeruleus","type":"Výzkumná práce eLife; ověřit fázi recenze","url":"https://elifesciences.org/articles/112314","claim":"Statistický rámec pro habituaci a potenciaci na různých časových měřítkách.","limitation":"Konkrétní organismus a podmínky; stav recenzního procesu nebyl samostatně ověřen."},
-{"id":"E09","year":2024,"title":"Bridges et al. – Bumblebees socially learn behaviour too complex to innovate alone","type":"Primární experiment","url":"https://doi.org/10.1038/s41586-024-07126-4","claim":"Sociální učení dvoukrokového úkolu u čmeláků.","limitation":"Konkrétní experiment, nikoli všechny druhy."},
-{"id":"E10","year":2024,"title":"Kukushkin et al. – The massed-spaced learning effect in non-neural human cells","type":"Primární experiment","url":"https://doi.org/10.1038/s41467-024-53922-x","claim":"Rozložená stimulace a buněčný ukazatel paměti ve dvou buněčných liniích.","limitation":"Reportér genové exprese, ne autobiografické vzpomínky."},
-{"id":"E11","year":2026,"title":"Zhang et al. – Reconstructing mammalian lifespan evolution","type":"Komparativní studie","url":"https://doi.org/10.1186/s12915-026-02599-3","claim":"968 druhů savců, silný vliv fylogeneze.","limitation":"Maximální délka života není očekávaná ani subjektivní doba."},
-{"id":"E12","year":2025,"title":"Harel – Scaling life as an interspecies hallmark of aging","type":"Přehled","url":"https://genesdev.cshlp.org/content/39/15-16/930.full","claim":"Různorodá tempa vývoje, reprodukce a stárnutí.","limitation":"Mechanismy nejsou plně vysvětleny."},
-{"id":"E13","year":2026,"title":"AnAge – Animal Ageing and Longevity Database","type":"Databáze; datum rešerše","url":"https://genomics.senescence.info/species/","claim":"Komparativní data k dlouhověkosti živočichů.","limitation":"Definice metrik a kvalita záznamů se mohou lišit."},
-{"id":"E14","year":2025,"title":"Bartlett et al. – Physics of Life: Exploring Information as a Distinctive Feature of Living Systems","type":"Teoretická perspektiva","url":"https://doi.org/10.1103/rsx4-8x5f","claim":"Informační hodnota pro fungování systému a biosignatury.","limitation":"Teoretický rámec, ne potvrzený univerzální zákon."},
-{"id":"E15","year":2025,"title":"Solé et al. – Origins of life: the possible and the actual","type":"Přehled / perspektiva","url":"https://doi.org/10.1098/rstb.2024.0281","claim":"Vznik života, termodynamika a alternativní možné formy organizace.","limitation":"Fyzikální podmínky nejsou důkazem kosmického účelu."},
-{"id":"E16","year":2025,"title":"COGITATE – Adversarial testing of global neuronal workspace and integrated information theories of consciousness","type":"Předregistrovaný experiment","url":"https://doi.org/10.1038/s41586-025-08888-1","claim":"256 lidí; přímé porovnání předpovědí dvou teorií vědomí.","limitation":"Žádná z teorií tím není definitivně potvrzena."},
-{"id":"E17","year":2026,"title":"Large Language Model Agents Are Not Always Faithful Self-Evolvers","type":"Výzkumná práce; arXiv verze","url":"https://arxiv.org/abs/2601.22436","claim":"Agenti mohou ignorovat nebo nesprávně využít zhuštěnou zkušenost.","limitation":"Výkon modelu a využívání paměti nejsou důkaz vědomí; recenzní stav neověřen."},
-{"id":"E18","year":2025,"title":"US20250371330A1 – Fowler-Nordheim devices for continual learning and memory consolidation","type":"Patentová přihláška A1","url":"https://patents.google.com/patent/US20250371330A1/en","claim":"Analogová synaptická paměť a konsolidace.","limitation":"Zveřejněná přihláška; ne nezávislá validace."},
-{"id":"E19","year":2026,"title":"US12731020B2 – Neuromorphic circuit, neuromorphic array learning method, and program","type":"Udělený patent B2","url":"https://patents.google.com/patent/US12731020B2/en","claim":"Neuromorfní obvody a aktualizace vodivostí.","limitation":"Technické nároky, nikoli důkaz vědomí či života."},
-{"id":"E20","year":2026,"title":"DejaVuBench – Do Agents Learn from Experience over Ultra-Long Horizons?","type":"Preprint","url":"https://arxiv.org/abs/2612.10884","claim":"Dlouhodobá zkušenost agentů, proměnlivé výsledky paměťových mechanismů.","limitation":"Předběžné výsledky; recenzní stav neověřen."},
-{"id":"E21","year":2026,"title":"VanderWeele et al. – Purpose and Meaning’s Association with 56 Health and Well-Being Outcomes","type":"Preprint","url":"https://osf.io/a5mc2","claim":"Předběžná longitudinální analýza ve více zemích.","limitation":"Nezaměňovat s recenzovaným profilem GFS, ne kauzalita."},
-{"id":"E22","year":2018,"title":"Kolchinsky & Wolpert – Semantic information, autonomous agency and non-equilibrium statistical physics","type":"Teoretická práce","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC6227811/","claim":"Sémantická informace jako informace kauzálně přispívající k udržení zvolené viability; kontrafaktuální zásahy do korelací.","limitation":"Viability závisí na definici systému a metrice; nejde o lidský smysl života."},
-{"id":"E23","year":2026,"title":"Renzini – Assessing Parameter Identifiability in Agent-Based Models with Bayesian Amortized Inference","type":"Metodologická studie","url":"https://doi.org/10.18564/jasss.6393","claim":"Neidentifikovatelnost parametrů, testy obnovitelnosti a simulation-based calibration.","limitation":"Samotný fit neidentifikuje skutečný mechanismus."},
-{"id":"E24","year":2025,"title":"René & Longtin – Selecting fitted models under epistemic uncertainty using a stochastic process on quantile functions","type":"Metodologická studie","url":"https://www.nature.com/articles/s41467-025-64658-7","claim":"Výběr modelů s ohledem na reprodukovatelnost mezi experimenty.","limitation":"Nelze vybrat univerzální model pouze podle fitu na jedné sadě."},
-{"id":"E25","year":2026,"title":"Elbaz – Global statistical entropy and its implications for the main sequences of stars and galaxies","type":"Fyzikální model","url":"https://www.aanda.org/articles/aa/full_html/2026/03/aa56278-25/aa56278-25.html","claim":"Statistická entropie zahrnující hmotu a emitované fotony; vztah k tvorbě struktur.","limitation":"Konkrétní model disipativních systémů; nedokládá učení nebo záměr vesmíru."}
+  {
+    "id": "E01",
+    "year": 2026,
+    "title": "ATUS 2025 – Table 1",
+    "type": "Oficiální statistika BLS",
+    "url": "https://www.bls.gov/news.release/atus.t01.htm",
+    "claim": "Čas hlavních aktivit v populaci USA 15+. Referenční scénář používá spánek, jídlo, osobní péči a dopočtený zbytek.",
+    "limitation": "Průměr celé populace není ideální den; dynamický odkaz může být později aktualizován."
+  },
+  {
+    "id": "E02",
+    "year": 2026,
+    "title": "OECD Time Use Database",
+    "type": "Databáze; datum rešerše",
+    "url": "https://www.oecd.org/en/data/datasets/time-use-database.html",
+    "claim": "Mezinárodní srovnání časových aktivit.",
+    "limitation": "Různé roky, věkové skupiny a metodiky."
+  },
+  {
+    "id": "E03",
+    "year": 2026,
+    "title": "Eurostat – Time spent in the main activity",
+    "type": "Databáze; datum rešerše",
+    "url": "https://doi.org/10.2908/tus_20period",
+    "claim": "Evropské časové deníky a členění aktivit.",
+    "limitation": "Rozlišovat účastníky a celou populaci."
+  },
+  {
+    "id": "E04",
+    "year": 2025,
+    "title": "Tomova et al. – A comparison of methods for analysing compositional data with fixed and variable totals",
+    "type": "Metodologická simulace",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12004694/",
+    "claim": "Časové alokace mají fixní součet; porovnání statistických metod.",
+    "limitation": "Výsledky závisí na parametrizaci; CoDA není automaticky jediná metoda."
+  },
+  {
+    "id": "E05",
+    "year": 2026,
+    "title": "Sutin et al. – Purpose in life and mortality",
+    "type": "Metaanalýza",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13370182/",
+    "claim": "25 vzorků, 488 765 účastníků; souhrnný HR 0,76, 95% CI 0,70–0,83.",
+    "limitation": "Observační asociace, značná heterogenita; ne kauzální důkaz."
+  },
+  {
+    "id": "E06",
+    "year": 2025,
+    "title": "VanderWeele et al. – Global Flourishing Study",
+    "type": "Profil longitudinální studie",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12165845/",
+    "claim": "Více než 200 tisíc účastníků, 22 zemí, více dimenzí prospívání.",
+    "limitation": "Kultury a konstrukty se liší; nepoužívat jako skóre hodnoty člověka."
+  },
+  {
+    "id": "E07",
+    "year": 2026,
+    "title": "Rajan et al. – Molecular pathways for learning in the single-cell Stentor coeruleus",
+    "type": "Primární experiment",
+    "url": "https://www.cell.com/current-biology/fulltext/S0960-9822(26)00428-8",
+    "claim": "Výzkum habituace a molekulárních procesů v jednobuněčném protistovi.",
+    "limitation": "Nedokazuje subjektivní vědomí ani obecnou inteligenci."
+  },
+  {
+    "id": "E08",
+    "year": 2026,
+    "title": "A quantitative portrait of habituation in Stentor coeruleus",
+    "type": "Výzkumná práce eLife; ověřit fázi recenze",
+    "url": "https://elifesciences.org/articles/112314",
+    "claim": "Statistický rámec pro habituaci a potenciaci na různých časových měřítkách.",
+    "limitation": "Konkrétní organismus a podmínky; stav recenzního procesu nebyl samostatně ověřen."
+  },
+  {
+    "id": "E09",
+    "year": 2024,
+    "title": "Bridges et al. – Bumblebees socially learn behaviour too complex to innovate alone",
+    "type": "Primární experiment",
+    "url": "https://doi.org/10.1038/s41586-024-07126-4",
+    "claim": "Sociální učení dvoukrokového úkolu u čmeláků.",
+    "limitation": "Konkrétní experiment, nikoli všechny druhy."
+  },
+  {
+    "id": "E10",
+    "year": 2024,
+    "title": "Kukushkin et al. – The massed-spaced learning effect in non-neural human cells",
+    "type": "Primární experiment",
+    "url": "https://doi.org/10.1038/s41467-024-53922-x",
+    "claim": "Rozložená stimulace a buněčný ukazatel paměti ve dvou buněčných liniích.",
+    "limitation": "Reportér genové exprese, ne autobiografické vzpomínky."
+  },
+  {
+    "id": "E11",
+    "year": 2026,
+    "title": "Zhang et al. – Reconstructing mammalian lifespan evolution",
+    "type": "Komparativní studie",
+    "url": "https://doi.org/10.1186/s12915-026-02599-3",
+    "claim": "968 druhů savců, silný vliv fylogeneze.",
+    "limitation": "Maximální délka života není očekávaná ani subjektivní doba."
+  },
+  {
+    "id": "E12",
+    "year": 2025,
+    "title": "Harel – Scaling life as an interspecies hallmark of aging",
+    "type": "Přehled",
+    "url": "https://genesdev.cshlp.org/content/39/15-16/930.full",
+    "claim": "Různorodá tempa vývoje, reprodukce a stárnutí.",
+    "limitation": "Mechanismy nejsou plně vysvětleny."
+  },
+  {
+    "id": "E13",
+    "year": 2026,
+    "title": "AnAge – Animal Ageing and Longevity Database",
+    "type": "Databáze; datum rešerše",
+    "url": "https://genomics.senescence.info/species/",
+    "claim": "Komparativní data k dlouhověkosti živočichů.",
+    "limitation": "Definice metrik a kvalita záznamů se mohou lišit."
+  },
+  {
+    "id": "E14",
+    "year": 2025,
+    "title": "Bartlett et al. – Physics of Life: Exploring Information as a Distinctive Feature of Living Systems",
+    "type": "Teoretická perspektiva",
+    "url": "https://doi.org/10.1103/rsx4-8x5f",
+    "claim": "Informační hodnota pro fungování systému a biosignatury.",
+    "limitation": "Teoretický rámec, ne potvrzený univerzální zákon."
+  },
+  {
+    "id": "E15",
+    "year": 2025,
+    "title": "Solé et al. – Origins of life: the possible and the actual",
+    "type": "Přehled / perspektiva",
+    "url": "https://doi.org/10.1098/rstb.2024.0281",
+    "claim": "Vznik života, termodynamika a alternativní možné formy organizace.",
+    "limitation": "Fyzikální podmínky nejsou důkazem kosmického účelu."
+  },
+  {
+    "id": "E16",
+    "year": 2025,
+    "title": "COGITATE – Adversarial testing of global neuronal workspace and integrated information theories of consciousness",
+    "type": "Předregistrovaný experiment",
+    "url": "https://doi.org/10.1038/s41586-025-08888-1",
+    "claim": "256 lidí; přímé porovnání předpovědí dvou teorií vědomí.",
+    "limitation": "Žádná z teorií tím není definitivně potvrzena."
+  },
+  {
+    "id": "E17",
+    "year": 2026,
+    "title": "Large Language Model Agents Are Not Always Faithful Self-Evolvers",
+    "type": "Výzkumná práce; arXiv verze",
+    "url": "https://arxiv.org/abs/2601.22436",
+    "claim": "Agenti mohou ignorovat nebo nesprávně využít zhuštěnou zkušenost.",
+    "limitation": "Výkon modelu a využívání paměti nejsou důkaz vědomí; recenzní stav neověřen."
+  },
+  {
+    "id": "E18",
+    "year": 2025,
+    "title": "US20250371330A1 – Fowler-Nordheim devices for continual learning and memory consolidation",
+    "type": "Patentová přihláška A1",
+    "url": "https://patents.google.com/patent/US20250371330A1/en",
+    "claim": "Analogová synaptická paměť a konsolidace.",
+    "limitation": "Zveřejněná přihláška; ne nezávislá validace."
+  },
+  {
+    "id": "E19",
+    "year": 2026,
+    "title": "US12731020B2 – Neuromorphic circuit, neuromorphic array learning method, and program",
+    "type": "Udělený patent B2",
+    "url": "https://patents.google.com/patent/US12731020B2/en",
+    "claim": "Neuromorfní obvody a aktualizace vodivostí.",
+    "limitation": "Technické nároky, nikoli důkaz vědomí či života."
+  },
+  {
+    "id": "E20",
+    "year": 2026,
+    "title": "DejaVuBench – Do Agents Learn from Experience over Ultra-Long Horizons?",
+    "type": "Preprint",
+    "url": "https://arxiv.org/abs/2612.10884",
+    "claim": "Dlouhodobá zkušenost agentů, proměnlivé výsledky paměťových mechanismů.",
+    "limitation": "Předběžné výsledky; recenzní stav neověřen."
+  },
+  {
+    "id": "E21",
+    "year": 2026,
+    "title": "VanderWeele et al. – Purpose and Meaning’s Association with 56 Health and Well-Being Outcomes",
+    "type": "Preprint",
+    "url": "https://osf.io/a5mc2",
+    "claim": "Předběžná longitudinální analýza ve více zemích.",
+    "limitation": "Nezaměňovat s recenzovaným profilem GFS, ne kauzalita."
+  },
+  {
+    "id": "E22",
+    "year": 2018,
+    "title": "Kolchinsky & Wolpert – Semantic information, autonomous agency and non-equilibrium statistical physics",
+    "type": "Teoretická práce",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6227811/",
+    "claim": "Sémantická informace jako informace kauzálně přispívající k udržení zvolené viability; kontrafaktuální zásahy do korelací.",
+    "limitation": "Viability závisí na definici systému a metrice; nejde o lidský smysl života."
+  },
+  {
+    "id": "E23",
+    "year": 2026,
+    "title": "Renzini – Assessing Parameter Identifiability in Agent-Based Models with Bayesian Amortized Inference",
+    "type": "Metodologická studie",
+    "url": "https://doi.org/10.18564/jasss.6393",
+    "claim": "Neidentifikovatelnost parametrů, testy obnovitelnosti a simulation-based calibration.",
+    "limitation": "Samotný fit neidentifikuje skutečný mechanismus."
+  },
+  {
+    "id": "E24",
+    "year": 2025,
+    "title": "René & Longtin – Selecting fitted models under epistemic uncertainty using a stochastic process on quantile functions",
+    "type": "Metodologická studie",
+    "url": "https://www.nature.com/articles/s41467-025-64658-7",
+    "claim": "Výběr modelů s ohledem na reprodukovatelnost mezi experimenty.",
+    "limitation": "Nelze vybrat univerzální model pouze podle fitu na jedné sadě."
+  },
+  {
+    "id": "E25",
+    "year": 2026,
+    "title": "Elbaz – Global statistical entropy and its implications for the main sequences of stars and galaxies",
+    "type": "Fyzikální model",
+    "url": "https://www.aanda.org/articles/aa/full_html/2026/03/aa56278-25/aa56278-25.html",
+    "claim": "Statistická entropie zahrnující hmotu a emitované fotony; vztah k tvorbě struktur.",
+    "limitation": "Konkrétní model disipativních systémů; nedokládá učení nebo záměr vesmíru."
+  },
+  {
+    "id": "E26",
+    "year": 2025,
+    "title": "Beiran & Litwin-Kumar – Prediction of neural activity in connectome-constrained recurrent networks",
+    "type": "Recenzovaná studie",
+    "url": "https://doi.org/10.1038/s41593-025-02080-4",
+    "claim": "Anatomie a funkční data společně pomáhají predikovat dynamiku.",
+    "limitation": "Samotný konektom neurčuje všechny parametry."
+  },
+  {
+    "id": "E27",
+    "year": 2026,
+    "title": "Hadidi et al. – Spurious alignment between large language models and brains",
+    "type": "Recenzovaná studie",
+    "url": "https://doi.org/10.1038/s41467-026-72253-7",
+    "claim": "Časové korelace a další confoundery mohou vytvářet zdánlivou shodu.",
+    "limitation": "Podobnost není důkaz mechanismu."
+  },
+  {
+    "id": "E28",
+    "year": 2026,
+    "title": "Reimers et al. – Benchmarking the Connectomes of Caenorhabditis elegans",
+    "type": "Preprint",
+    "url": "https://arxiv.org/abs/2609.30508",
+    "claim": "Náhodná kontrolní síť může překonat biologickou topologii.",
+    "limitation": "Závislé na úlohách a konfiguraci; bez potvrzené recenze."
+  },
+  {
+    "id": "E29",
+    "year": 2025,
+    "title": "Takahashi et al. – The Role of Brain Connectivity Patterns",
+    "type": "Konferenční práce",
+    "url": "https://doi.org/10.1109/IJCNN64981.2025.11227896",
+    "claim": "Výhoda konektomu závisí na úloze a dynamice.",
+    "limitation": "Reservoir model není celý organismus."
+  },
+  {
+    "id": "E30",
+    "year": 2025,
+    "title": "Magnusson et al. – DataDecide",
+    "type": "ICML",
+    "url": "https://proceedings.mlr.press/v267/magnusson25a.html",
+    "claim": "Menší trénovací experimenty mohou informovat o výběru dat.",
+    "limitation": "Výsledky nejsou univerzální scaling law."
+  },
+  {
+    "id": "E31",
+    "year": 2026,
+    "title": "Haruna & Nakajima – Memory uncertainty relation",
+    "type": "Teoretická práce",
+    "url": "https://doi.org/10.1103/2vtp-m1yk",
+    "claim": "Vztah fluktuací a paměti rekurentních sítí.",
+    "limitation": "Závisí na konkrétních předpokladech."
+  },
+  {
+    "id": "E32",
+    "year": 2025,
+    "title": "White et al. – Short-term sensory memory",
+    "type": "Akademická práce",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12363872/",
+    "claim": "Dvě časové škály senzorického učení C. elegans.",
+    "limitation": "Ověřit publikační status; nelze zobecnit na všechny druhy."
+  },
+  {
+    "id": "E33",
+    "year": 2025,
+    "title": "Yang et al. – Transfer learning",
+    "type": "Recenzovaná práce",
+    "url": "https://www.jmlr.org/papers/v26/24-0454.html",
+    "claim": "Podmínky přínosu přenosu znalostí.",
+    "limitation": "Závislost na modelových předpokladech."
+  },
+  {
+    "id": "E34",
+    "year": 2025,
+    "title": "ExpeTrans",
+    "type": "ACL",
+    "url": "https://aclanthology.org/2025.acl-long.520/",
+    "claim": "Přenos zkušeností mezi úlohami LLM.",
+    "limitation": "Benchmark není důkaz biologické paměti."
+  },
+  {
+    "id": "E35",
+    "year": 2026,
+    "title": "Bayesian experimental design",
+    "type": "Akademická práce",
+    "url": "https://doi.org/10.1371/journal.pcsy.0000082",
+    "claim": "Výběr měření vzhledem k informační hodnotě.",
+    "limitation": "Závisí na specifikaci modelu."
+  },
+  {
+    "id": "E36",
+    "year": 2025,
+    "title": "Active learning and practical identifiability",
+    "type": "Akademická práce",
+    "url": "https://doi.org/10.1016/j.csbj.2025.10.058",
+    "claim": "Aktivní výběr měření pro identifikaci parametrů.",
+    "limitation": "Vyžaduje validaci v cílovém prostředí."
+  },
+  {
+    "id": "E37",
+    "year": 2026,
+    "title": "On the Misinformation in a Statistical Experiment",
+    "type": "Konferenční práce",
+    "url": "https://proceedings.mlr.press/v300/callahan26a.html",
+    "claim": "Chybná specifikace může zvyšovat falešnou jistotu.",
+    "limitation": "Závisí na statistickém modelu."
+  },
+  {
+    "id": "E38",
+    "year": 2014,
+    "title": "Gorman et al. – Ecological Sexual Dimorphism",
+    "type": "Primární biologická studie",
+    "url": "https://doi.org/10.1371/journal.pone.0090081",
+    "claim": "Zdroj měření Palmer Penguins.",
+    "limitation": "Morfologická predikce, nikoli neuronová data."
+  },
+  {
+    "id": "E39",
+    "year": 2024,
+    "title": "Lappalainen et al. – Connectome-constrained networks",
+    "type": "Recenzovaná studie",
+    "url": "https://doi.org/10.1038/s41586-024-07939-3",
+    "claim": "Predikce funkčních odezev zrakového systému octomilky.",
+    "limitation": "Specifický obvod a podněty."
+  },
+  {
+    "id": "E40",
+    "year": 2025,
+    "title": "Zhang et al. – How more data can hurt",
+    "type": "Recenzovaná studie",
+    "url": "https://doi.org/10.1063/5.0262977",
+    "claim": "Více trénovacích dat nemusí odstranit nestabilitu.",
+    "limitation": "Konkrétní reservoir metody."
+  },
+  {
+    "id": "E41",
+    "year": 2026,
+    "title": "Maor et al. – Cognitive schemas",
+    "type": "Akademická práce",
+    "url": "https://doi.org/10.1038/s41467-026-69330-2",
+    "claim": "Předchozí schéma může usnadnit nové učení.",
+    "limitation": "Konkrétní experiment, nikoli univerzální zákon."
+  }
 ]

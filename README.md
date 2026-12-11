@@ -1,6 +1,6 @@
 # UCA — Univerzální kódový atlas / OSVÍCENÍ Research Lab
 
-**Verze 0.4.0 – výzkumný prototyp.** Původní web v0.1 je zachován, nová laboratoř je v `lab/`. Veřejný web: https://krakecz.github.io/UCA/ ; nová laboratoř: https://krakecz.github.io/UCA/lab/ .
+**Verze 0.5.0 – výzkumný prototyp.** Původní web v0.1 je zachován, nová laboratoř je v `lab/`. Veřejný web: https://krakecz.github.io/UCA/ ; nová laboratoř: https://krakecz.github.io/UCA/lab/ .
 
 ## Lokální spuštění
 
@@ -16,7 +16,7 @@ Otevři http://127.0.0.1:8000/lab/ .
 ## Struktura
 
 - `index.html`: původní aplikace v0.1 s odkazem na nový modul
-- `lab/`: časový rozpočet, EXP-002 až EXP-005; relativní čas, vícečasová paměť a kauzální identifikace
+- `lab/`: časový rozpočet, EXP-002 až EXP-009; relativní čas, vícečasová paměť a kauzální identifikace
 - `research/EXP-005.md`: protokol kauzálního benchmarku
 - `research/KNOWLEDGE-VERIFICATION.md`: pravidla ověřování poznání a řízené revize metod
 - `research/evidence.json`: výběrová evidence, omezení, zdroje
@@ -30,3 +30,7 @@ Otevři http://127.0.0.1:8000/lab/ .
 Výběrová rešerše k 11. 12. 2026; bez systematického plnotextového přezkumu. Rovnice a váhy nejsou validovanou teorií smyslu života, psychologickým testem, měřením vědomí ani biologickým experimentem. EXP-002 používá nebiologické syntetické řady; výsledky se mohou lišit mezi seedy. Časový rozpočet není doporučení životosprávy. Veřejná data nesmí obsahovat osobní vzpomínky ani API klíče.
 
 Licence nebyla dosud určena vlastníkem repozitáře. Před publikací článku je potřeba nezávislá recenze, předregistrace potvrzujících experimentů a validace.
+## Nové moduly
+- [EXP-006](lab/design.html), [EXP-007](lab/transfer.html), [EXP-008](lab/neural.html), [EXP-009](lab/synthesis.html)
+- [Kritická syntéza](research/CRITICAL-SYNTHESIS.md), [datový atlas](research/DATA-ATLAS.md), [LLM protokol](research/LLM-RESEARCH.md), [roadmap](research/ROADMAP.md)
+- Reprodukce: `node scripts/reproduce.mjs 006` (nebo 007, 008). EXP-007 používá veřejná biologická měření; ostatní nové výpočty jsou syntetické. EXP-009 je demonstrace. LLM a skutečné konektomy zatím neanalyzovány.
