@@ -1,7 +1,7 @@
 export function predict(t,kind,config,intervene){
  const {tau,b,stop}=config;
  const equilibrium=b+(1-b)*Math.exp(-t/tau);
- return intervene&&kind==="external"&&t>stop?(b+(1-b)*Math.exp(-stop/tau))*Math.exp(-(t-stop)/tau):equilibrium;
+ return intervene&&kind==="external"&&b!==0&&t>stop?(b+(1-b)*Math.exp(-stop/tau))*Math.exp(-(t-stop)/tau):equilibrium;
 }
 
 function validate(c){
