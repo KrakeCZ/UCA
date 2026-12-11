@@ -1,31 +1,30 @@
-# UCA — OSVÍCENÍ Research Lab
+# UCA — Univerzální kódový atlas / OSVÍCENÍ Research Lab
 
-Experimentální výzkumná platforma pro modely času, zkušeností, paměti, smyslu života a adaptivních systémů.
-
-Verze 0.1.0, čeština. Statická webová aplikace bez API klíčů.
+**Verze 0.2.0 – výzkumný prototyp.** Původní web v0.1 je zachován, nová laboratoř je v `lab/`. Veřejný web: https://krakecz.github.io/UCA/ ; nová laboratoř: https://krakecz.github.io/UCA/lab/ .
 
 ## Lokální spuštění
 
-Node.js 22 nebo novější. Žádné npm závislosti ani instalace nejsou nutné.
+Node.js 22+ pro testy; žádné npm závislosti ani API klíče. Rozbal archiv a v kořenovém adresáři spusť:
 
 ```sh
-npm test
-npm run build
-npm start
+node --test tests/*.test.mjs
+python3 -m http.server 8000
 ```
 
-Otevři http://127.0.0.1:4173. Produkční soubory jsou v `dist/`.
+Otevři http://127.0.0.1:8000/lab/ .
 
-## GitHub Pages
+## Struktura
 
-1. Settings → Pages → Build and deployment → Source → GitHub Actions.
-2. V Actions spusť workflow `UCA - test, build and deploy` (Run workflow), nebo proveď commit do `main`.
-3. Zkontroluj testy, build a deployment. Předpokládaná adresa: https://krakecz.github.io/UCA/ po úspěšném publikování.
-
-Dokumentace: https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
+- `index.html`: původní aplikace v0.1 s odkazem na nový modul
+- `lab/`: nový model dne, reverzní inference a normalizovaný čas
+- `research/evidence.json`: výběrová evidence, omezení, zdroje
+- `research/PROTOCOL.md`: 10 kroků výzkumu a metodika
+- `research/exp002-results.json`: reprodukovatelné syntetické výsledky
+- `tests/core.test.mjs`: automatické testy
+- `.github/workflows/deploy.yml`: připravený CI/CD workflow pro GitHub Pages
 
 ## Výzkumné hranice
 
-Rovnice a váhy jsou návrh, nikoli validovaný psychologický test. Simulace používá abstraktní agenty, nikoli skutečný LLM; není měřením vědomí. Reflexe může být výhodná, nevýhodná nebo neutrální. Původní teorie je redakčně rekonstruovaná, zdroje jsou výběrové. Citlivé údaje ani API klíče nepatří do veřejných frontendových souborů.
+Výběrová rešerše k 11. 12. 2026; bez systematického plnotextového přezkumu. Rovnice a váhy nejsou validovanou teorií smyslu života, psychologickým testem, měřením vědomí ani biologickým experimentem. EXP-002 používá nebiologické syntetické řady; výsledky se mohou lišit mezi seedy. Časový rozpočet není doporučení životosprávy. Veřejná data nesmí obsahovat osobní vzpomínky ani API klíče.
 
-Licence zatím není zvolena; potvrzení vlastníka repozitáře je potřeba před přidáním licence.
+Licence nebyla dosud určena vlastníkem repozitáře. Před publikací článku je potřeba nezávislá recenze, předregistrace potvrzujících experimentů a validace.
