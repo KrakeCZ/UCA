@@ -30,3 +30,6 @@ x(t+1)=F_theta(x(t),u(t),G); y=H(x)+noise. Samotné G obecně neidentifikuje the
 - Hashemirad et al. (2025): https://pmc.ncbi.nlm.nih.gov/articles/PMC12698692/ — rychlé a pomalé mechanismy učení hodnot u makaků.
 - Zhang et al. (2025): https://doi.org/10.1063/5.0262977 — nestabilita některých reservoir metod i při více datech.
 Dříve nalezené kandidátní zdroje, nikoli kompletní plnotextová kontrola. Žádná analýza skutečného konektomu nebo trénovacích checkpointů LLM dosud nebyla provedena. Viz DATA-ATLAS.md a LLM-RESEARCH.md.
+
+## Dodatek 2026-12-12 (novější stav)
+Původní syntéza výše je historický stav z 11.12. Nově EXP-009A analyzuje historickou strukturální reciprocitu C. elegans: vyšší než stupňově zachovávající null, ale citlivá na práh a bez funkční interpretace. Viz [protokol](EXP-009A.md) a [archiv](results/exp009-structure.json). EXP-010 je zatím návrh, bez potvrzené analýzy skutečných LLM. Aktuální stav všech modulů v [registru](PROJECT-REGISTER.md).
