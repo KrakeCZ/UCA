@@ -10,7 +10,7 @@ Stav 2026-12-12, výchozí ověřený commit 7abc485ad866d0b38eeb0bfc88892cc6573
 | EXP-003 | syntetický výpočet relativního času | [lab](../lab/timescales.html), [metoda](EXP-003.md) |
 | EXP-004 | syntetický výpočet vícečasové paměti | [lab](../lab/memory.html), [metoda](EXP-004.md) |
 | EXP-005 | syntetická kauzální identifikace | [lab](../lab/causality.html), [metoda](EXP-005.md) |
-| EXP-006 | syntetický výpočet; samostatný plný archiv chybí při kontrole | [lab](../lab/design.html), [metoda](EXP-006.md), node scripts/reproduce.mjs 006 research/exp006-results.json |
+| EXP-006 | syntetický výpočet, regenerovaný numerický archiv | [lab](../lab/design.html), [metoda](EXP-006.md), [JSON](exp006-results.json); node scripts/reproduce.mjs 006 research/exp006-results.json |
 | EXP-007 | syntetické ML + empirická morfologie, archiv | [lab](../lab/transfer.html), [CSV](data/penguins.csv), [JSON](exp007-results.json), [metoda](EXP-007.md) |
 | EXP-008 | syntetické neuronové topologie, archiv | [lab](../lab/neural.html), [JSON](exp008-results.json), [metoda](EXP-008.md) |
 | EXP-009 | didaktický protipříklad | [lab](../lab/synthesis.html), [metoda](EXP-009.md) |
@@ -27,3 +27,6 @@ Před auditem main obsahoval 51 souborů (309485 B) a 9 commitů. Všech 5 PR by
 
 ## Meze
 Zkontrolována Git evidence, klíčové protokoly a archivy; nejde o nezávislou odbornou verifikaci všech publikací ani celý export chatu. Nejsou uloženy celé vzdálené biologické archivy, raw konektom EXP-009A (licence neověřena), váhy LLM, plné texty cizích publikací ani úplná zpráva Deep Research. Přesná verze a Git blob zdrojového konektomu jsou zachovány v protokolu. Vlastní experimenty a externí zdrojové registry jsou odděleny. Nepublikovat soukromé konverzace, klíče, osobní nebo licenčně omezená data.
+
+## Dodatek 2026-12-13
+[Kontrola kompletnosti a regenerace EXP-006](archive/COMPLETENESS-2026-12-13.md). Historické záznamy auditu výše zůstávají zachovány. EXP-010 a úplný report Deep Research nadále chybí jako empirický výstup, resp. úplný export.

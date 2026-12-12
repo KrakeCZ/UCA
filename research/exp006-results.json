@@ -1,0 +1,903 @@
+[
+  {
+    "version": "EXP-006/1.0",
+    "synthetic": true,
+    "config": {
+      "budget": 20,
+      "scale": 0.15,
+      "seed": 42,
+      "scenario": "grid"
+    },
+    "repeats": 256,
+    "candidateModels": 18,
+    "candidateActions": 18,
+    "results": {
+      "random": {
+        "accuracy": 0.69921875,
+        "logLossBits": 0.8694928100337824,
+        "brier": 0.20752492893930385,
+        "wrongConfident": 0,
+        "spent": 19.58203125,
+        "measurements": 5.85546875
+      },
+      "mechanism": {
+        "accuracy": 0.7265625,
+        "logLossBits": 0.7318146818211724,
+        "brier": 0.17185980226749378,
+        "wrongConfident": 0.015625,
+        "spent": 20,
+        "measurements": 4
+      },
+      "joint": {
+        "accuracy": 0.66796875,
+        "logLossBits": 0.8258219838128047,
+        "brier": 0.1958708424786097,
+        "wrongConfident": 0.00390625,
+        "spent": 19.9140625,
+        "measurements": 8.4296875
+      }
+    },
+    "paired": {
+      "mechanism": {
+        "logLossImprovementBits": 0.13767812821260905,
+        "monteCarloSE": 0.04862975984742095
+      },
+      "joint": {
+        "logLossImprovementBits": 0.04367082622097748,
+        "monteCarloSE": 0.041928804766121104
+      }
+    },
+    "example": {
+      "truth": {
+        "mechanism": "external",
+        "tau": 40,
+        "b": 0.55
+      },
+      "scale": 0.15,
+      "bias": 0,
+      "traces": {
+        "random": [
+          {
+            "action": {
+              "id": "I-55-0.5",
+              "t": 55,
+              "intervention": true,
+              "threshold": 0.5,
+              "cost": 5
+            },
+            "y": 0,
+            "gain": null,
+            "spent": 5,
+            "pExternal": 0.5770543573086641,
+            "entropy": 0.982799896190363
+          },
+          {
+            "action": {
+              "id": "P-10-0.5",
+              "t": 10,
+              "intervention": false,
+              "threshold": 0.5,
+              "cost": 2
+            },
+            "y": 1,
+            "gain": null,
+            "spent": 7,
+            "pExternal": 0.5850908393402919,
+            "entropy": 0.9790064452683293
+          },
+          {
+            "action": {
+              "id": "P-55-0.25",
+              "t": 55,
+              "intervention": false,
+              "threshold": 0.25,
+              "cost": 3
+            },
+            "y": 1,
+            "gain": null,
+            "spent": 10,
+            "pExternal": 0.6000338018037671,
+            "entropy": 0.970930818232875
+          },
+          {
+            "action": {
+              "id": "P-40-0.25",
+              "t": 40,
+              "intervention": false,
+              "threshold": 0.25,
+              "cost": 2
+            },
+            "y": 1,
+            "gain": null,
+            "spent": 12,
+            "pExternal": 0.6088288917782166,
+            "entropy": 0.9655511486934456
+          },
+          {
+            "action": {
+              "id": "I-55-0.25",
+              "t": 55,
+              "intervention": true,
+              "threshold": 0.25,
+              "cost": 5
+            },
+            "y": 1,
+            "gain": null,
+            "spent": 17,
+            "pExternal": 0.511490531934369,
+            "entropy": 0.9996190017012733
+          },
+          {
+            "action": {
+              "id": "P-40-0.5",
+              "t": 40,
+              "intervention": false,
+              "threshold": 0.5,
+              "cost": 2
+            },
+            "y": 1,
+            "gain": null,
+            "spent": 19,
+            "pExternal": 0.5349683602052774,
+            "entropy": 0.9964689029713022
+          }
+        ],
+        "mechanism": [
+          {
+            "action": {
+              "id": "I-100-0.25",
+              "t": 100,
+              "intervention": true,
+              "threshold": 0.25,
+              "cost": 6
+            },
+            "y": 0,
+            "gain": 0.14403895915929144,
+            "spent": 6,
+            "pExternal": 0.6922919100263404,
+            "entropy": 0.8905101034615654
+          },
+          {
+            "action": {
+              "id": "I-100-0.25",
+              "t": 100,
+              "intervention": true,
+              "threshold": 0.25,
+              "cost": 6
+            },
+            "y": 0,
+            "gain": 0.06747524541729255,
+            "spent": 12,
+            "pExternal": 0.7878472174884126,
+            "entropy": 0.7455776039351041
+          },
+          {
+            "action": {
+              "id": "P-40-0.5",
+              "t": 40,
+              "intervention": false,
+              "threshold": 0.5,
+              "cost": 2
+            },
+            "y": 1,
+            "gain": 0.014611763378211795,
+            "spent": 14,
+            "pExternal": 0.8586964654929043,
+            "entropy": 0.5876424969474088
+          },
+          {
+            "action": {
+              "id": "I-100-0.25",
+              "t": 100,
+              "intervention": true,
+              "threshold": 0.25,
+              "cost": 6
+            },
+            "y": 1,
+            "gain": 0.03524620095255787,
+            "spent": 20,
+            "pExternal": 0.7243451956684083,
+            "entropy": 0.8494624039433422
+          }
+        ],
+        "joint": [
+          {
+            "action": {
+              "id": "P-25-0.5",
+              "t": 25,
+              "intervention": false,
+              "threshold": 0.5,
+              "cost": 2
+            },
+            "y": 1,
+            "gain": 0.18505280680564873,
+            "spent": 2,
+            "pExternal": 0.5000000000000001,
+            "entropy": 1
+          },
+          {
+            "action": {
+              "id": "P-40-0.5",
+              "t": 40,
+              "intervention": false,
+              "threshold": 0.5,
+              "cost": 2
+            },
+            "y": 1,
+            "gain": 0.1188928289982023,
+            "spent": 4,
+            "pExternal": 0.5000000000000001,
+            "entropy": 1
+          },
+          {
+            "action": {
+              "id": "I-100-0.25",
+              "t": 100,
+              "intervention": true,
+              "threshold": 0.25,
+              "cost": 6
+            },
+            "y": 1,
+            "gain": 0.2668246233814553,
+            "spent": 10,
+            "pExternal": 0.24793723532944012,
+            "entropy": 0.8079923198758637
+          },
+          {
+            "action": {
+              "id": "I-100-0.25",
+              "t": 100,
+              "intervention": true,
+              "threshold": 0.25,
+              "cost": 6
+            },
+            "y": 1,
+            "gain": 0.22633694098950485,
+            "spent": 16,
+            "pExternal": 0.1023512953546003,
+            "entropy": 0.4764050171049804
+          },
+          {
+            "action": {
+              "id": "P-40-0.5",
+              "t": 40,
+              "intervention": false,
+              "threshold": 0.5,
+              "cost": 2
+            },
+            "y": 1,
+            "gain": 0.05966396119647688,
+            "spent": 18,
+            "pExternal": 0.10393032224381894,
+            "entropy": 0.4813320233413193
+          },
+          {
+            "action": {
+              "id": "P-40-0.5",
+              "t": 40,
+              "intervention": false,
+              "threshold": 0.5,
+              "cost": 2
+            },
+            "y": 1,
+            "gain": 0.046221864223286,
+            "spent": 20,
+            "pExternal": 0.1061202801936598,
+            "entropy": 0.48810148065400605
+          }
+        ]
+      }
+    },
+    "note": "Equal budget ceiling, costs and times are synthetic. Each measurement uses a newly prepared independent copy conditional on the same latent parameters. Bernoulli logistic sensor; no biological calibration."
+  },
+  {
+    "version": "EXP-006/1.0",
+    "synthetic": true,
+    "config": {
+      "budget": 20,
+      "scale": 0.15,
+      "seed": 42,
+      "scenario": "offgrid"
+    },
+    "repeats": 256,
+    "candidateModels": 18,
+    "candidateActions": 18,
+    "results": {
+      "random": {
+        "accuracy": 0.60546875,
+        "logLossBits": 0.9453278877015703,
+        "brier": 0.23183087141264544,
+        "wrongConfident": 0.00390625,
+        "spent": 19.6015625,
+        "measurements": 5.93359375
+      },
+      "mechanism": {
+        "accuracy": 0.77734375,
+        "logLossBits": 0.6805119374369074,
+        "brier": 0.15427037375877867,
+        "wrongConfident": 0.015625,
+        "spent": 20,
+        "measurements": 4
+      },
+      "joint": {
+        "accuracy": 0.66796875,
+        "logLossBits": 0.8124684376664483,
+        "brier": 0.1922289381926448,
+        "wrongConfident": 0.01171875,
+        "spent": 19.8828125,
+        "measurements": 8.0625
+      }
+    },
+    "paired": {
+      "mechanism": {
+        "logLossImprovementBits": 0.26481595026466326,
+        "monteCarloSE": 0.050996533792870204
+      },
+      "joint": {
+        "logLossImprovementBits": 0.13285945003512342,
+        "monteCarloSE": 0.048537291752370766
+      }
+    },
+    "example": {
+      "truth": {
+        "mechanism": "external",
+        "tau": 32.690903475740924,
+        "b": 0.1129188938299194
+      },
+      "scale": 0.15,
+      "bias": 0,
+      "traces": {
+        "random": [
+          {
+            "action": {
+              "id": "P-10-0.25",
+              "t": 10,
+              "intervention": false,
+              "threshold": 0.25,
+              "cost": 2
+            },
+            "y": 1,
+            "gain": null,
+            "spent": 2,
+            "pExternal": 0.5,
+            "entropy": 1
+          },
+          {
+            "action": {
+              "id": "P-100-0.25",
+              "t": 100,
+              "intervention": false,
+              "threshold": 0.25,
+              "cost": 4
+            },
+            "y": 0,
+            "gain": null,
+            "spent": 6,
+            "pExternal": 0.49999999999999994,
+            "entropy": 1
+          },
+          {
+            "action": {
+              "id": "I-100-0.25",
+              "t": 100,
+              "intervention": true,
+              "threshold": 0.25,
+              "cost": 6
+            },
+            "y": 1,
+            "gain": null,
+            "spent": 12,
+            "pExternal": 0.28050790405405696,
+            "entropy": 0.856141942734758
+          },
+          {
+            "action": {
+              "id": "P-100-0.25",
+              "t": 100,
+              "intervention": false,
+              "threshold": 0.25,
+              "cost": 4
+            },
+            "y": 1,
+            "gain": null,
+            "spent": 16,
+            "pExternal": 0.26280826372541594,
+            "entropy": 0.8309545818452431
+          },
+          {
+            "action": {
+              "id": "P-25-0.25",
+              "t": 25,
+              "intervention": false,
+              "threshold": 0.25,
+              "cost": 2
+            },
+            "y": 1,
+            "gain": null,
+            "spent": 18,
+            "pExternal": 0.26211831891634996,
+            "entropy": 0.8299261504155344
+          },
+          {
+            "action": {
+              "id": "P-25-0.5",
+              "t": 25,
+              "intervention": false,
+              "threshold": 0.5,
+              "cost": 2
+            },
+            "y": 0,
+            "gain": null,
+            "spent": 20,
+            "pExternal": 0.2578858495690552,
+            "entropy": 0.8235393034563276
+          }
+        ],
+        "mechanism": [
+          {
+            "action": {
+              "id": "I-100-0.25",
+              "t": 100,
+              "intervention": true,
+              "threshold": 0.25,
+              "cost": 6
+            },
+            "y": 0,
+            "gain": 0.14403895915929144,
+            "spent": 6,
+            "pExternal": 0.6922919100263404,
+            "entropy": 0.8905101034615654
+          },
+          {
+            "action": {
+              "id": "I-100-0.25",
+              "t": 100,
+              "intervention": true,
+              "threshold": 0.25,
+              "cost": 6
+            },
+            "y": 0,
+            "gain": 0.06747524541729255,
+            "spent": 12,
+            "pExternal": 0.7878472174884126,
+            "entropy": 0.7455776039351041
+          },
+          {
+            "action": {
+              "id": "P-40-0.5",
+              "t": 40,
+              "intervention": false,
+              "threshold": 0.5,
+              "cost": 2
+            },
+            "y": 1,
+            "gain": 0.014611763378211795,
+            "spent": 14,
+            "pExternal": 0.8586964654929043,
+            "entropy": 0.5876424969474088
+          },
+          {
+            "action": {
+              "id": "I-100-0.25",
+              "t": 100,
+              "intervention": true,
+              "threshold": 0.25,
+              "cost": 6
+            },
+            "y": 1,
+            "gain": 0.03524620095255787,
+            "spent": 20,
+            "pExternal": 0.7243451956684083,
+            "entropy": 0.8494624039433422
+          }
+        ],
+        "joint": [
+          {
+            "action": {
+              "id": "P-25-0.5",
+              "t": 25,
+              "intervention": false,
+              "threshold": 0.5,
+              "cost": 2
+            },
+            "y": 1,
+            "gain": 0.18505280680564873,
+            "spent": 2,
+            "pExternal": 0.5000000000000001,
+            "entropy": 1
+          },
+          {
+            "action": {
+              "id": "P-40-0.5",
+              "t": 40,
+              "intervention": false,
+              "threshold": 0.5,
+              "cost": 2
+            },
+            "y": 0,
+            "gain": 0.1188928289982023,
+            "spent": 4,
+            "pExternal": 0.5,
+            "entropy": 1
+          },
+          {
+            "action": {
+              "id": "P-25-0.5",
+              "t": 25,
+              "intervention": false,
+              "threshold": 0.5,
+              "cost": 2
+            },
+            "y": 1,
+            "gain": 0.1310275208541809,
+            "spent": 6,
+            "pExternal": 0.5,
+            "entropy": 1
+          },
+          {
+            "action": {
+              "id": "P-40-0.5",
+              "t": 40,
+              "intervention": false,
+              "threshold": 0.5,
+              "cost": 2
+            },
+            "y": 1,
+            "gain": 0.09785474947232076,
+            "spent": 8,
+            "pExternal": 0.5,
+            "entropy": 1
+          },
+          {
+            "action": {
+              "id": "I-100-0.25",
+              "t": 100,
+              "intervention": true,
+              "threshold": 0.25,
+              "cost": 6
+            },
+            "y": 0,
+            "gain": 0.25034394332005516,
+            "spent": 14,
+            "pExternal": 0.7479224485716536,
+            "entropy": 0.8145543907793868
+          },
+          {
+            "action": {
+              "id": "P-40-0.5",
+              "t": 40,
+              "intervention": false,
+              "threshold": 0.5,
+              "cost": 2
+            },
+            "y": 0,
+            "gain": 0.07806092454367275,
+            "spent": 16,
+            "pExternal": 0.7152118308214747,
+            "entropy": 0.8618932755294828
+          },
+          {
+            "action": {
+              "id": "P-40-0.5",
+              "t": 40,
+              "intervention": false,
+              "threshold": 0.5,
+              "cost": 2
+            },
+            "y": 1,
+            "gain": 0.07909368081758439,
+            "spent": 18,
+            "pExternal": 0.7425700027717426,
+            "entropy": 0.8228433868046248
+          },
+          {
+            "action": {
+              "id": "P-40-0.5",
+              "t": 40,
+              "intervention": false,
+              "threshold": 0.5,
+              "cost": 2
+            },
+            "y": 0,
+            "gain": 0.06575173993795103,
+            "spent": 20,
+            "pExternal": 0.7138743624138719,
+            "entropy": 0.8636637482435358
+          }
+        ]
+      }
+    },
+    "note": "Equal budget ceiling, costs and times are synthetic. Each measurement uses a newly prepared independent copy conditional on the same latent parameters. Bernoulli logistic sensor; no biological calibration."
+  },
+  {
+    "version": "EXP-006/1.0",
+    "synthetic": true,
+    "config": {
+      "budget": 20,
+      "scale": 0.15,
+      "seed": 42,
+      "scenario": "shift"
+    },
+    "repeats": 256,
+    "candidateModels": 18,
+    "candidateActions": 18,
+    "results": {
+      "random": {
+        "accuracy": 0.59375,
+        "logLossBits": 1.0444204227114098,
+        "brier": 0.2554336470840233,
+        "wrongConfident": 0.02734375,
+        "spent": 19.6015625,
+        "measurements": 5.93359375
+      },
+      "mechanism": {
+        "accuracy": 0.64453125,
+        "logLossBits": 1.0333552230024878,
+        "brier": 0.23884329283127506,
+        "wrongConfident": 0.0625,
+        "spent": 20,
+        "measurements": 4
+      },
+      "joint": {
+        "accuracy": 0.64453125,
+        "logLossBits": 0.9198616310454326,
+        "brier": 0.21978820481104186,
+        "wrongConfident": 0.03515625,
+        "spent": 19.86328125,
+        "measurements": 7.6015625
+      }
+    },
+    "paired": {
+      "mechanism": {
+        "logLossImprovementBits": 0.01106519970892149,
+        "monteCarloSE": 0.06990377639668592
+      },
+      "joint": {
+        "logLossImprovementBits": 0.12455879166597786,
+        "monteCarloSE": 0.06240929034263404
+      }
+    },
+    "example": {
+      "truth": {
+        "mechanism": "external",
+        "tau": 32.690903475740924,
+        "b": 0.1129188938299194
+      },
+      "scale": 0.3,
+      "bias": 0.12,
+      "traces": {
+        "random": [
+          {
+            "action": {
+              "id": "P-10-0.25",
+              "t": 10,
+              "intervention": false,
+              "threshold": 0.25,
+              "cost": 2
+            },
+            "y": 1,
+            "gain": null,
+            "spent": 2,
+            "pExternal": 0.5,
+            "entropy": 1
+          },
+          {
+            "action": {
+              "id": "P-100-0.25",
+              "t": 100,
+              "intervention": false,
+              "threshold": 0.25,
+              "cost": 4
+            },
+            "y": 1,
+            "gain": null,
+            "spent": 6,
+            "pExternal": 0.5,
+            "entropy": 1
+          },
+          {
+            "action": {
+              "id": "I-100-0.25",
+              "t": 100,
+              "intervention": true,
+              "threshold": 0.25,
+              "cost": 6
+            },
+            "y": 1,
+            "gain": null,
+            "spent": 12,
+            "pExternal": 0.237489103120604,
+            "entropy": 0.7908397527041224
+          },
+          {
+            "action": {
+              "id": "P-100-0.25",
+              "t": 100,
+              "intervention": false,
+              "threshold": 0.25,
+              "cost": 4
+            },
+            "y": 1,
+            "gain": null,
+            "spent": 16,
+            "pExternal": 0.22985849933442737,
+            "entropy": 0.7777645545422716
+          },
+          {
+            "action": {
+              "id": "P-25-0.25",
+              "t": 25,
+              "intervention": false,
+              "threshold": 0.25,
+              "cost": 2
+            },
+            "y": 1,
+            "gain": null,
+            "spent": 18,
+            "pExternal": 0.23092020014509265,
+            "entropy": 0.7796119733015014
+          },
+          {
+            "action": {
+              "id": "P-25-0.5",
+              "t": 25,
+              "intervention": false,
+              "threshold": 0.5,
+              "cost": 2
+            },
+            "y": 1,
+            "gain": null,
+            "spent": 20,
+            "pExternal": 0.2364071476307652,
+            "entropy": 0.7890142654734462
+          }
+        ],
+        "mechanism": [
+          {
+            "action": {
+              "id": "I-100-0.25",
+              "t": 100,
+              "intervention": true,
+              "threshold": 0.25,
+              "cost": 6
+            },
+            "y": 0,
+            "gain": 0.14403895915929144,
+            "spent": 6,
+            "pExternal": 0.6922919100263404,
+            "entropy": 0.8905101034615654
+          },
+          {
+            "action": {
+              "id": "I-100-0.25",
+              "t": 100,
+              "intervention": true,
+              "threshold": 0.25,
+              "cost": 6
+            },
+            "y": 1,
+            "gain": 0.06747524541729255,
+            "spent": 12,
+            "pExternal": 0.47602526480264107,
+            "entropy": 0.9983408765098465
+          },
+          {
+            "action": {
+              "id": "I-100-0.25",
+              "t": 100,
+              "intervention": true,
+              "threshold": 0.25,
+              "cost": 6
+            },
+            "y": 1,
+            "gain": 0.09837387592907154,
+            "spent": 18,
+            "pExternal": 0.262969705451549,
+            "entropy": 0.8311947148287351
+          },
+          {
+            "action": {
+              "id": "P-25-0.5",
+              "t": 25,
+              "intervention": false,
+              "threshold": 0.5,
+              "cost": 2
+            },
+            "y": 1,
+            "gain": 0.00500509346472261,
+            "spent": 20,
+            "pExternal": 0.2934521084813565,
+            "entropy": 0.8731389103310615
+          }
+        ],
+        "joint": [
+          {
+            "action": {
+              "id": "P-25-0.5",
+              "t": 25,
+              "intervention": false,
+              "threshold": 0.5,
+              "cost": 2
+            },
+            "y": 1,
+            "gain": 0.18505280680564873,
+            "spent": 2,
+            "pExternal": 0.5000000000000001,
+            "entropy": 1
+          },
+          {
+            "action": {
+              "id": "P-40-0.5",
+              "t": 40,
+              "intervention": false,
+              "threshold": 0.5,
+              "cost": 2
+            },
+            "y": 1,
+            "gain": 0.1188928289982023,
+            "spent": 4,
+            "pExternal": 0.5000000000000001,
+            "entropy": 1
+          },
+          {
+            "action": {
+              "id": "I-100-0.25",
+              "t": 100,
+              "intervention": true,
+              "threshold": 0.25,
+              "cost": 6
+            },
+            "y": 1,
+            "gain": 0.2668246233814553,
+            "spent": 10,
+            "pExternal": 0.24793723532944012,
+            "entropy": 0.8079923198758637
+          },
+          {
+            "action": {
+              "id": "I-100-0.25",
+              "t": 100,
+              "intervention": true,
+              "threshold": 0.25,
+              "cost": 6
+            },
+            "y": 1,
+            "gain": 0.22633694098950485,
+            "spent": 16,
+            "pExternal": 0.1023512953546003,
+            "entropy": 0.4764050171049804
+          },
+          {
+            "action": {
+              "id": "P-40-0.5",
+              "t": 40,
+              "intervention": false,
+              "threshold": 0.5,
+              "cost": 2
+            },
+            "y": 1,
+            "gain": 0.05966396119647688,
+            "spent": 18,
+            "pExternal": 0.10393032224381894,
+            "entropy": 0.4813320233413193
+          },
+          {
+            "action": {
+              "id": "P-40-0.5",
+              "t": 40,
+              "intervention": false,
+              "threshold": 0.5,
+              "cost": 2
+            },
+            "y": 0,
+            "gain": 0.046221864223286,
+            "spent": 20,
+            "pExternal": 0.0989457785559738,
+            "entropy": 0.4656448549999395
+          }
+        ]
+      }
+    },
+    "note": "Equal budget ceiling, costs and times are synthetic. Each measurement uses a newly prepared independent copy conditional on the same latent parameters. Bernoulli logistic sensor; no biological calibration."
+  }
+]
