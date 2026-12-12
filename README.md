@@ -1,6 +1,6 @@
 # UCA — Univerzální kódový atlas / OSVÍCENÍ Research Lab
 
-**Verze 0.5.0 – výzkumný prototyp.** Původní web v0.1 je zachován, nová laboratoř je v `lab/`. Veřejný web: https://krakecz.github.io/UCA/ ; nová laboratoř: https://krakecz.github.io/UCA/lab/ .
+**Verze 0.6 – empirická výzkumná fáze, výzkumný prototyp.** Původní web v0.1 je zachován, nová laboratoř je v `lab/`. Veřejný web: https://krakecz.github.io/UCA/ ; nová laboratoř: https://krakecz.github.io/UCA/lab/ .
 
 ## Lokální spuštění
 
@@ -33,4 +33,11 @@ Licence nebyla dosud určena vlastníkem repozitáře. Před publikací článku
 ## Nové moduly
 - [EXP-006](lab/design.html), [EXP-007](lab/transfer.html), [EXP-008](lab/neural.html), [EXP-009](lab/synthesis.html)
 - [Kritická syntéza](research/CRITICAL-SYNTHESIS.md), [datový atlas](research/DATA-ATLAS.md), [LLM protokol](research/LLM-RESEARCH.md), [roadmap](research/ROADMAP.md)
-- Reprodukce: `node scripts/reproduce.mjs 006` (nebo 007, 008). EXP-007 používá veřejná biologická měření; ostatní nové výpočty jsou syntetické. EXP-009 je demonstrace. LLM a skutečné konektomy zatím neanalyzovány.
+- Reprodukce: `node scripts/reproduce.mjs 006` (nebo 007, 008). EXP-007 používá veřejná biologická měření; ostatní nové výpočty jsou syntetické. EXP-009 je demonstrace. EXP-009A analyzuje historický strukturální konektom C. elegans; funkční neuronové záznamy a skutečné LLM zatím nevyhodnoceny.
+
+## Centrální archiv projektu
+- [Registr všech experimentů](research/PROJECT-REGISTER.md)
+- [Původ a historie OSVÍCENÍ](research/archive/ORIGINS.md)
+- [EXP-009A](research/EXP-009A.md) a [výsledky](research/results/exp009-structure.json)
+- [EXP-010 – rozpracovaný protokol](research/EXP-010.md)
+- [Kontrolní snímek a nezávislá záloha](research/archive/RECOVERY.md)
