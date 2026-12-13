@@ -1,0 +1,46 @@
+UCA 2² — empirická fáze: konektomy, trajektorie učení LLM a reverzní věda
+Ověřený stav projektu, nástroje a hranice této iterace
+K 12. prosinci 2026 je veřejný repozitář KrakeCZ/UCA stále označen jako UCA 0.5.0 – výzkumný prototyp. README uvádí Node.js 22+, běh testů přes node --test tests/*.test.mjs, žádné npm závislosti ani API klíče a laboratoř v adresáři lab/. Produkční laboratoř skutečně odpovídá verzi 0.5 a veřejně obsahuje EXP-003 až EXP-009. 
+
+PR #4 byl 11. prosince 2026 skutečně sloučen z research/exp006-design do main; merge odpovídá commitu 207521f. GitHub Actions běh pro tento commit už není „in progress“: skončil Success, build trval 9 s, deploy 10 s a celý workflow 28 s. GitHub Pages artifact měl SHA-256 0393c5681c499f9fd0b3b1cc06f336a85d31f378d214a71c9201dc7dbbc4656f. Workflow zároveň hlásí varování, že některé používané GitHub Actions cílené na Node.js 20 jsou nyní nuceně spouštěny na Node.js 24. 
+
+To opravuje předchozí nejasnost: UCA 0.5 je nasazena a produkční deployment je potvrzený. CRITICAL-SYNTHESIS.md správně označuje projekt za exploratorní rámec, nikoli recenzovanou teorii života; DATA-ATLAS.md výslovně říká, že jde o katalog kandidátních dat, nikoli o tvrzení, že všechny archivy byly staženy; LLM-RESEARCH.md stále označuje skutečné LLM inference/training experimenty za neprovedené; ROADMAP.md označuje 20 pracovních balíků a 300 dílčích úloh jako plán, nikoli hotový výzkum. 
+
+Kontrola výpočetní vrstvy rovněž potvrzuje, že scripts/reproduce.mjs aktuálně reprodukuje pouze EXP-006, EXP-007 a EXP-008. EXP-009 je zatím výslovně didaktický protipříklad „stejná struktura ≠ stejná dynamika“, ne empirický konektomový experiment. lab/exp008.mjs skutečně obsahuje 24 jednotek, syntetický ring/modular/null graf a degree-preserving edge swapping. 
+
+research/evidence.json existuje jako 371řádkový registr o velikosti přibližně 15,1 kB, ale současná struktura ještě není dostatečná pro reprodukovatelnou evidenci datasetových revizí, hashů, přístupových podmínek a konkrétních analytických výstupů. 
+
+Dostupnost požadovaných nástrojů: tato výzkumná relace mi poskytla internetový výzkumný nástroj web.run. Samostatné callable pluginy Exa, Context7, NVIDIA Skills, Life Sciences Literature a Superpowers nebyly v této relaci vystaveny jako nástroje, takže jsem je nepředstíral a nepoužil. Pro NVIDIA jsem místo toho ověřoval přímo aktuální oficiální NVIDIA dokumentaci; pro literaturu primární vydavatelské stránky, PMLR, Hugging Face, DANDI, GitHub a další veřejné zdroje. Nemám zde autentizovaný GitHub-write konektor, takže repozitář jsem v této iteraci nezměnil. Níže proto uvádím konkrétní implementační návrh, který lze převést do bezpečné vývojové větve.
+
+Akademická syntéza a reverzní přehodnocení UCA
+Dosavadní UCA směřuje správně tehdy, pokud jej chápeme jako framework pro testování analogií, nikoli jako tvrzení, že biologický mozek, buňka a Transformer používají totožný mechanismus. Nejnovější biologické výsledky tuto zdrženlivost podporují. V roce 2025 byla v myších engramových buňkách pomocí prostorově, časově a lokusově řízeného epigenetického zásahu na promotoru Arc experimentálně měněna exprese konsolidované paměti; to poskytuje kauzální spojení konkrétní regulační vrstvy s expresí paměti, nikoli důkaz, že autobiografická informace je „zapsaná v DNA“. 
+
+Současně práce o dynamických engramech ukazuje, že neuronální reprezentace paměti není jednoduše neměnná množina neuronů; během konsolidace se mohou populace měnit a selektivně reorganizovat. To je velmi důležité pro analogie s LLM: podobnost dvou activation spaces není automaticky totožnost reprezentovaného algoritmu nebo funkce. 
+
+Experiment s nenervovými lidskými buněčnými liniemi z roku 2024 ukázal citlivost transkripční odpovědi na časové rozložení stimulace, tedy buněčnou historii a „spacing effect“ mimo nervovou soustavu. Výsledek je vhodný pro UCA jako příklad history-dependent dynamics, ale nebylo by správné nazývat jej lidskou vzpomínkou v psychologickém smyslu. 
+
+To podporuje přesnější hierarchii:
+
+[ \text{historická závislost} \supset \text{adaptivní stav} \supseteq \text{funkční paměť} \neq \text{epizodická zkušenost}. ]
+
+Na úrovni konektomů nastal během období 2024–2026 zásadní posun. FlyWire publikoval kompletní dospělý mozek samice Drosophila melanogaster se 139 255 neurony a více než 50 miliony chemických synapsí; doprovodná anotace rozlišuje 8 453 buněčných typů. Síťový dataset v publikované verzi v783 měl při běžně používaném prahu nejméně pěti synapsí mezi párem neuronů přibližně 2,70 milionu hran. Autoři sami zdůrazňují, že jde o jeden mozek a že variabilitu mezi jedinci nelze ignorovat. 
+
+MICrONS je pro UCA ještě cennější, protože spojuje strukturu a funkci ve stejném experimentálním systému: hustá calcium imaging data přibližně 75 000 neuronů jsou registrována k EM rekonstrukci s více než 200 000 buňkami a zhruba 0,5 miliardy synapsí v myší zrakové kůře. To umožňuje testovat, zda strukturní vlastnosti skutečně předpovídají funkční odpověď, místo porovnávání dvou oddělených atlasů. 
+
+Pro první empirický EXP-009 je však vhodnější začít u C. elegans. WormWiring poskytuje přímo adjacency matrices a seznamy chemických i elektrických synapsí pro dospělého hermafrodita i samce, včetně CSV/GraphML variant. DANDI 001075 pak poskytuje veřejný atlas propagace signálu z optogenetické stimulace a whole-brain calcium imaging; konkrétní publikovaná verze 0.240930.1859 má DOI, 223 assets, přibližně 4,1 TB a licenci CC-BY-4.0. 
+
+To vytváří skutečně experimentovatelnou otázku:
+
+[ P(\text{funkční odpověď}\mid G) \quad\text{versus}\quad P(\text{funkční odpověď}\mid G,\text{cell type},\text{state},\text{stimulus}). ]
+
+Pokud druhý model dramaticky překoná první, získáme kvantitativní důkaz, že topologie sama nestačí. Pokud ne, bude to naopak silný pozitivní výsledek pro strukturní predikci. Oba výsledky jsou pro UCA cenné.
+
+Kritické přehodnocení EXP-006 až EXP-008
+EXP-006 je metodologicky nejdůležitější negativní výsledek projektu: jeho vlastní protokol výslovně obsahuje off-grid a model-misspecification scénář, v němž inference nezná skutečný posun ani zvýšený šum. To je správný směr, protože aktivní experimentální design může snížit posterior entropy a zároveň zvýšit jistotu v chybném modelu. UCA by proto nikdy neměla optimalizovat pouze „information gain“; musí paralelně testovat platnost modelové rodiny. 
+
+EXP-007 správně používá cílovou validaci pro gating transferu, ale biologická část je pouze morfologická predikce Palmer Penguins: trénink/validace 2007–2008, test 2009, 64 opakování a šest mezidruhových směrů. Opakování proto nejsou 64 nezávislých biologických replikací; sdílejí stejný testovací rok. Výsledek je validní jako demonstrace directional negative transfer, ne jako biologický zákon mezidruhového učení. 
+
+EXP-008 vyžaduje největší opravu interpretace. Všechny tři sítě používají stejné vstupní sekvence a stejné input weights, readout má velmi slabou ridge penalizaci λ=0.001, CKA porovnává časově zarovnané aktivace a jediným negativním controlem je circular shift o 137 kroků. Vysoké CKA ≈ 0,9805 proto může částečně vzniknout ze společného latentního vstupu, temporal autocorrelation a geometrie stimulus-driven variance. Současný null graf navíc vzniká edge-swappingem z ringu a není uniformním vzorkem všech regulárních orientovaných grafů. Ablace dvou uzlů používá původní decoder bez refitu, takže měří „fixed-decoder fragility“, ne obecnou biologickou odolnost. To vše je už částečně správně přiznáno v protokolu. 
+
+Další EXP-008 proto musí přidat nezávislé input projections, block-shuffle null zachovávající autokorelaci, phase-randomized input, whitening reprezentací, několik similarity metrics, regularization sweep, singular-value spectrum a condition number decoderu, ablation s i bez refitu a více topologických nullů. CKA pak bude pouze jedna z metrik, nikoli „důkaz podobnosti výpočtu“.
+
