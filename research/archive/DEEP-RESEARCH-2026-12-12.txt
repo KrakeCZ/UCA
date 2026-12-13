@@ -1,0 +1,286 @@
+UCA 2² — empirická fáze: konektomy, trajektorie učení LLM a reverzní věda
+Ověřený stav projektu, nástroje a hranice této iterace
+K 12. prosinci 2026 je veřejný repozitář KrakeCZ/UCA stále označen jako UCA 0.5.0 – výzkumný prototyp. README uvádí Node.js 22+, běh testů přes node --test tests/*.test.mjs, žádné npm závislosti ani API klíče a laboratoř v adresáři lab/. Produkční laboratoř skutečně odpovídá verzi 0.5 a veřejně obsahuje EXP-003 až EXP-009.
+
+PR #4 byl 11. prosince 2026 skutečně sloučen z research/exp006-design do main; merge odpovídá commitu 207521f. GitHub Actions běh pro tento commit už není „in progress“: skončil Success, build trval 9 s, deploy 10 s a celý workflow 28 s. GitHub Pages artifact měl SHA-256 0393c5681c499f9fd0b3b1cc06f336a85d31f378d214a71c9201dc7dbbc4656f. Workflow zároveň hlásí varování, že některé používané GitHub Actions cílené na Node.js 20 jsou nyní nuceně spouštěny na Node.js 24.
+
+To opravuje předchozí nejasnost: UCA 0.5 je nasazena a produkční deployment je potvrzený. CRITICAL-SYNTHESIS.md správně označuje projekt za exploratorní rámec, nikoli recenzovanou teorii života; DATA-ATLAS.md výslovně říká, že jde o katalog kandidátních dat, nikoli o tvrzení, že všechny archivy byly staženy; LLM-RESEARCH.md stále označuje skutečné LLM inference/training experimenty za neprovedené; ROADMAP.md označuje 20 pracovních balíků a 300 dílčích úloh jako plán, nikoli hotový výzkum.
+
+Kontrola výpočetní vrstvy rovněž potvrzuje, že scripts/reproduce.mjs aktuálně reprodukuje pouze EXP-006, EXP-007 a EXP-008. EXP-009 je zatím výslovně didaktický protipříklad „stejná struktura ≠ stejná dynamika“, ne empirický konektomový experiment. lab/exp008.mjs skutečně obsahuje 24 jednotek, syntetický ring/modular/null graf a degree-preserving edge swapping.
+
+research/evidence.json existuje jako 371řádkový registr o velikosti přibližně 15,1 kB, ale současná struktura ještě není dostatečná pro reprodukovatelnou evidenci datasetových revizí, hashů, přístupových podmínek a konkrétních analytických výstupů.
+
+Dostupnost požadovaných nástrojů: tato výzkumná relace mi poskytla internetový výzkumný nástroj web.run. Samostatné callable pluginy Exa, Context7, NVIDIA Skills, Life Sciences Literature a Superpowers nebyly v této relaci vystaveny jako nástroje, takže jsem je nepředstíral a nepoužil. Pro NVIDIA jsem místo toho ověřoval přímo aktuální oficiální NVIDIA dokumentaci; pro literaturu primární vydavatelské stránky, PMLR, Hugging Face, DANDI, GitHub a další veřejné zdroje. Nemám zde autentizovaný GitHub-write konektor, takže repozitář jsem v této iteraci nezměnil. Níže proto uvádím konkrétní implementační návrh, který lze převést do bezpečné vývojové větve.
+
+Akademická syntéza a reverzní přehodnocení UCA
+Dosavadní UCA směřuje správně tehdy, pokud jej chápeme jako framework pro testování analogií, nikoli jako tvrzení, že biologický mozek, buňka a Transformer používají totožný mechanismus. Nejnovější biologické výsledky tuto zdrženlivost podporují. V roce 2025 byla v myších engramových buňkách pomocí prostorově, časově a lokusově řízeného epigenetického zásahu na promotoru Arc experimentálně měněna exprese konsolidované paměti; to poskytuje kauzální spojení konkrétní regulační vrstvy s expresí paměti, nikoli důkaz, že autobiografická informace je „zapsaná v DNA“.
+
+Současně práce o dynamických engramech ukazuje, že neuronální reprezentace paměti není jednoduše neměnná množina neuronů; během konsolidace se mohou populace měnit a selektivně reorganizovat. To je velmi důležité pro analogie s LLM: podobnost dvou activation spaces není automaticky totožnost reprezentovaného algoritmu nebo funkce.
+
+Experiment s nenervovými lidskými buněčnými liniemi z roku 2024 ukázal citlivost transkripční odpovědi na časové rozložení stimulace, tedy buněčnou historii a „spacing effect“ mimo nervovou soustavu. Výsledek je vhodný pro UCA jako příklad history-dependent dynamics, ale nebylo by správné nazývat jej lidskou vzpomínkou v psychologickém smyslu.
+
+To podporuje přesnější hierarchii:
+
+[ \text{historická závislost} \supset \text{adaptivní stav} \supseteq \text{funkční paměť} \neq \text{epizodická zkušenost}. ]
+
+Na úrovni konektomů nastal během období 2024–2026 zásadní posun. FlyWire publikoval kompletní dospělý mozek samice Drosophila melanogaster se 139 255 neurony a více než 50 miliony chemických synapsí; doprovodná anotace rozlišuje 8 453 buněčných typů. Síťový dataset v publikované verzi v783 měl při běžně používaném prahu nejméně pěti synapsí mezi párem neuronů přibližně 2,70 milionu hran. Autoři sami zdůrazňují, že jde o jeden mozek a že variabilitu mezi jedinci nelze ignorovat.
+
+MICrONS je pro UCA ještě cennější, protože spojuje strukturu a funkci ve stejném experimentálním systému: hustá calcium imaging data přibližně 75 000 neuronů jsou registrována k EM rekonstrukci s více než 200 000 buňkami a zhruba 0,5 miliardy synapsí v myší zrakové kůře. To umožňuje testovat, zda strukturní vlastnosti skutečně předpovídají funkční odpověď, místo porovnávání dvou oddělených atlasů.
+
+Pro první empirický EXP-009 je však vhodnější začít u C. elegans. WormWiring poskytuje přímo adjacency matrices a seznamy chemických i elektrických synapsí pro dospělého hermafrodita i samce, včetně CSV/GraphML variant. DANDI 001075 pak poskytuje veřejný atlas propagace signálu z optogenetické stimulace a whole-brain calcium imaging; konkrétní publikovaná verze 0.240930.1859 má DOI, 223 assets, přibližně 4,1 TB a licenci CC-BY-4.0.
+
+To vytváří skutečně experimentovatelnou otázku:
+
+[ P(\text{funkční odpověď}\mid G) \quad\text{versus}\quad P(\text{funkční odpověď}\mid G,\text{cell type},\text{state},\text{stimulus}). ]
+
+Pokud druhý model dramaticky překoná první, získáme kvantitativní důkaz, že topologie sama nestačí. Pokud ne, bude to naopak silný pozitivní výsledek pro strukturní predikci. Oba výsledky jsou pro UCA cenné.
+
+Kritické přehodnocení EXP-006 až EXP-008
+EXP-006 je metodologicky nejdůležitější negativní výsledek projektu: jeho vlastní protokol výslovně obsahuje off-grid a model-misspecification scénář, v němž inference nezná skutečný posun ani zvýšený šum. To je správný směr, protože aktivní experimentální design může snížit posterior entropy a zároveň zvýšit jistotu v chybném modelu. UCA by proto nikdy neměla optimalizovat pouze „information gain“; musí paralelně testovat platnost modelové rodiny.
+
+EXP-007 správně používá cílovou validaci pro gating transferu, ale biologická část je pouze morfologická predikce Palmer Penguins: trénink/validace 2007–2008, test 2009, 64 opakování a šest mezidruhových směrů. Opakování proto nejsou 64 nezávislých biologických replikací; sdílejí stejný testovací rok. Výsledek je validní jako demonstrace directional negative transfer, ne jako biologický zákon mezidruhového učení.
+
+EXP-008 vyžaduje největší opravu interpretace. Všechny tři sítě používají stejné vstupní sekvence a stejné input weights, readout má velmi slabou ridge penalizaci λ=0.001, CKA porovnává časově zarovnané aktivace a jediným negativním controlem je circular shift o 137 kroků. Vysoké CKA ≈ 0,9805 proto může částečně vzniknout ze společného latentního vstupu, temporal autocorrelation a geometrie stimulus-driven variance. Současný null graf navíc vzniká edge-swappingem z ringu a není uniformním vzorkem všech regulárních orientovaných grafů. Ablace dvou uzlů používá původní decoder bez refitu, takže měří „fixed-decoder fragility“, ne obecnou biologickou odolnost. To vše je už částečně správně přiznáno v protokolu.
+
+Další EXP-008 proto musí přidat nezávislé input projections, block-shuffle null zachovávající autokorelaci, phase-randomized input, whitening reprezentací, několik similarity metrics, regularization sweep, singular-value spectrum a condition number decoderu, ablation s i bez refitu a více topologických nullů. CKA pak bude pouze jedna z metrik, nikoli „důkaz podobnosti výpočtu“.
+
+Empirické protokoly EXP-009 a EXP-010
+EXP-009 — Connectome → Dynamics
+První verze by neměla začínat FlyWire ani MICrONS, ale C. elegans: dataset je řádově menší a existují zvlášť strukturální i funkční zdroje. FlyWire se přidá jako velká strukturální replika a MICrONS jako pozdější structure–function replika s podstatně vyššími nároky. FlyWire poskytuje whole-brain 139 255 neuronový graf; MICrONS nabízí strukturálně-funkční myší dataset; WormWiring a DANDI poskytují dosažitelnější startovní kombinaci.
+
+Předregistrace hypotéz. H0: jednoduché strukturní charakteristiky nevysvětlují held-out funkční odpovědi nad úroveň odpovídajících nullů. H1a: lokální topologické charakteristiky přidávají out-of-sample predikční informaci. H1b: cell identity/type a stav vysvětlují další varianci nad samotnou topologií. H1c: connectome-constrained dynamický model generalizuje lépe než matched-capacity unconstrained model. H1d: výsledek je robustní vůči definici synaptické váhy, směru a elektrickým versus chemickým spojením.
+
+Základní modely budou čtyři: graph diffusion; lineární state-space model; reservoir/RNN s maskou podle konektomu; matched-parameter unconstrained baseline. Ani jeden nesmí být nazván „digitálním mozkem“. MICrONS ostatně ukazuje, že vztah struktury a funkce lze empiricky analyzovat na stejném preparátu a že podobné funkční preference jsou statisticky spojeny se synaptickými vazbami, nikoli že anatomie sama určuje všechny odpovědi.
+
+Rozdělení dat musí probíhat na úrovni biologicky relevantních jednotek. U DANDI bychom vedle random pair holdoutu použili neuron holdout, stimulation holdout a session/animal holdout, aby model nemohl vyhrávat zapamatováním identity. Hodnotit se mají Spearman ρ, cross-validated (R^2), held-out log-likelihood, calibration, případně precision–recall pro thresholded responses; u všech výsledků bootstrap přes biologické jednotky, ne pouze přes jednotlivá měření.
+
+Topologické nully musí zahrnout minimálně directed degree-preserving edge swaps, strength-preserving variantu, block/modularity preserving null a — kde jsou dostupné souřadnice — spatially constrained null. FlyWire práce sama ukazuje, že závěry mohou záviset na thresholdingu hran a že pět synapsí na spojení bylo zvoleno jako konzervativní pracovní práh; EXP-009 proto musí udělat threshold sensitivity, nikoli fixovat jediný graf.
+
+Časové srovnání bude používat bezrozměrné veličiny:
+
+[ \rho_\tau = \frac{\tau_{\mathrm{system}}}{\tau_{\mathrm{stimulus}}}, \qquad r = \frac{\Delta t}{\tau_{\mathrm{system}}}, ]
+
+nikoli tvrzení typu „sekunda neuronálního systému = N tokenů LLM“. Funkční podobnost má být definována operacionálně: retence, predikce, přenos, robustness, response latency a adaptace.
+
+EXP-010 — Training Trajectories of Open Language Models
+Pro studium „vývoje schopností“ je Pythia stále mimořádně čistý referenční systém. Suite obsahuje 16 modelů od 70M do 12B parametrů, všechny trénované na veřejných datech ve stejném pořadí, a poskytuje 154 checkpointů na model plus prostředky k rekonstrukci dataloaderu. To umožňuje odlišovat vliv velikosti od vlivu pořadí zkušeností lépe než běžné hotové modely.
+
+DataDecide je vhodnější pro otázku „jak složení zkušenosti mění budoucí schopnosti“. Veřejná release obsahuje 25 datových receptur × 14 modelových velikostí od 4M do 1B a přes 30 000 checkpointů; tím přímo umožňuje modelovat interakci data recipe × scale × training time.
+
+OLMo 2 doplňuje Pythii o modernější architektury a mnohem delší trénink. Ai2 zveřejňuje trénovací data, kód, recipes, evaluace a intermediate checkpoints; současná rodina zahrnuje více velikostí a trénink až do řádu bilionů tokenů.
+
+EXP-010 by měl proběhnout ve třech úrovních. Stage A nevyžaduje GPU vůbec: analyzovat zveřejněné DataDecide evaluation tabulky a fitting trajectories. Stage B stáhne pouze několik checkpointů Pythia 70M/160M, například initialization, early logarithmic checkpoints, střední a finální checkpoint, a přidá vlastní jednotnou eval sadu. Stage C teprve podle výsledků rozšíří inference na OLMo 2 nebo větší modely.
+
+Hlavní testovaná veličina nebude „inteligence“, ale trajektorie:
+
+[ z_{m,t,k}
+\text{performance modelu }m \text{ v checkpointu }t \text{ na úloze }k. ]
+
+Pak lze testovat například:
+
+[ z_{m,T,k}
+\beta_0+ \beta_1z_{m,t\ll T,k} +\beta_2\log N_m +\beta_3D_m+ u_{\text{seed}} +\epsilon, ]
+
+kde (D_m) popisuje datový recept. Hlavní otázka je, zda „časný podpis“ trénovacích dat predikuje pozdější schopnosti na nových receptech, nikoli pouze na receptech použitých při fittingu.
+
+Metriky budou zahrnovat perplexity/log-loss, calibration/ECE, forward transfer, forgetting, early→late rank correlation, logit KL drift, linear-probe separability, out-of-distribution robustness a representational similarity. Pro similarity nestačí CKA: vysoká geometrická podobnost nemusí znamenat totožnou dostupnost task-relevant informace. Proto se musí CKA kombinovat s cross-validated decoding a intervention/probing tests; samotné „alignment score“ nebude důkaz společného mechanismu.
+
+FineWeb může sloužit jako zdrojová datová vrstva pro pozdější ablace, ale nikoli jako první dataset ke kompletnímu stažení: aktuální release má více než 18,5 bilionu tokenů. Je vydána pod ODC-By 1.0 a její velikost je pro první UCA experiment zbytečně vysoká.
+
+Paralela biologický mozek ↔ LLM
+Správná jednotka srovnání není „neuron = Transformer neuron“. UCA by měla porovnávat funkčně operacionalizované mapování:
+
+[ (\text{stav},\text{historie},\text{vstup}) \rightarrow (\text{nový stav},\text{výstup}). ]
+
+Biologický konektom je relativně stabilní struktura, dynamika neuronu je kontinuální/stochastická a plasticita má mnoho časových měřítek. LLM checkpoint naproti tomu zachycuje diskrétní stav parametrů po optimalizaci a inference Transformeru sama parametry typicky nemění. Podobnost lze tedy hledat v transferu, retenci, robustnosti a dynamice reprezentací, nikoli v mechanické identifikaci jejich komponent.
+
+Datová, statistická a výpočetní infrastruktura UCA
+Nejdůležitější strukturální změnou UCA 0.6 by měl být dataset registry, oddělený od evidence registry. Literatura odpovídá na otázku „proč tomu věříme“, dataset registry na otázku „co přesně jsme stáhli a analyzovali“.
+
+Navrhované strojově čitelné schéma:
+
+json
+Zkopírovat
+{
+  "id": "dandi-001075",
+  "title": "Neural signal propagation atlas of Caenorhabditis elegans",
+  "domain": "neuroscience",
+  "organism": "Caenorhabditis elegans",
+  "modality": ["calcium-imaging", "optogenetics"],
+  "source": {
+    "repository": "DANDI",
+    "persistent_id": "DANDI:001075",
+    "version": "0.240930.1859",
+    "doi": "10.48324/dandi.001075/0.240930.1859"
+  },
+  "access": {
+    "mode": "open",
+    "license": "CC-BY-4.0",
+    "authentication_required": false
+  },
+  "retrieval": {
+    "retrieved_at": null,
+    "tool_version": null,
+    "immutable_revision": null
+  },
+  "files": [],
+  "provenance": {
+    "local_path": null,
+    "sha256": null
+  },
+  "analysis_status": "registered-not-downloaded"
+}
+Konkrétní verze DANDI 001075 a její otevřená licence jsou ověřitelné; sha256 ale nesmí být vyplněn, dokud skutečně nestáhneme konkrétní asset.
+
+U Hugging Face se musí evidovat repo_id, revision SHA, tokenizer revision, LFS object digest jednotlivých stažených souborů, verze transformers, torch, huggingface_hub, dtype a přesný checkpoint branch/tag. Pythia checkpointy jsou hostovány jako větve/revize a mají dokumentovanou checkpoint schedule.
+
+Pro NVIDIA je nejvhodnější oddělit dvě role. BioNeMo má přínos pro genomiku/proteomiku/single-cell branch UCA, nikoli jako nezbytná technologie pro connectome nebo malý Pythia experiment. NVIDIA uvádí ESM-2 a AMPLIFY pro protein representations, Evo2 pro DNA generativní modelování a Geneformer pro single-cell reprezentace. Pozor však na aktuální stav distribuce: NGC stránka BioNeMo Framework 2.7.1 nyní uvádí, že původní framework container byl archivován a NVIDIA doporučuje novější BioNeMo Recipes.
+
+Geneformer je zajímavý pozdější most mezi transcriptomics a UCA: NVIDIA dokumentace jej popisuje jako model buněčných scRNA profilů s dense cell embeddings. To umožňuje později testovat, zda transcriptomic cell-type similarity přidává predikční sílu ke konektomové topologii. Není to ale neuronální activity model a nemá se tak interpretovat.
+
+GPU není nutnou podmínkou pro první EXP-009 ani DataDecide Stage A. CUDA/NVIDIA optimalizace mají význam až pro větší matrix operations, inference větších checkpointů nebo BioNeMo. Aktuální NVIDIA dokumentace uvádí CUDA Toolkit 13.5.1 z prosince 2026; kontejner PyTorch 26.11 používá CUDA 13.5.0 a vývojovou PyTorch 2.15.0a0. Pro reprodukovatelnou vědu bych proto nepřipínal UCA automaticky na „nejnovější“ NVIDIA container, ale zvolil stabilní upstream PyTorch release a NVIDIA image používal jako volitelný akcelerovaný backend.
+
+Formalizace κB
+„Black coefficient“ musí zůstat anomaly score, ne nová univerzální konstanta:
+
+[ \kappa_{B,j}
+\frac{ \hat\theta_j- \mathbb E_{H_0}[\hat\theta_j] }{ \sqrt{ \operatorname{Var}_{H_0}(\hat\theta_j) + \widehat{\operatorname{SE}}(\hat\theta_j)^2 } }. ]
+
+Při párovaných seedech nebo shodných podnětech se paralelně reportuje:
+
+[ d_{z,j}=\frac{\overline{\Delta_j}}{s_{\Delta_j}}. ]
+
+Každý (\kappa_B) musí mít předem specifikované: null model; metriku; statistickou rodinu; bootstrap interval; sensitivity analysis; correction for multiple testing; independent confirmation split. Exploratorní screening lze korigovat FDR, potvrzující rodinu přísněji. Hodnota (|\kappa_B|\gg1) znamená pouze „pozorování je neobvyklé vzhledem ke konkrétnímu nullu“, nikoli „objeven nový zákon“.
+
+Reverzní inference se proto zapisuje:
+
+[ {H_1,H_2,\dots,H_n} \xrightarrow{\text{predikce}} P(D\mid H_i) \xrightarrow{\text{nová data/intervence}} P(H_i\mid D), ]
+
+nikoli:
+
+[ \text{pozorování} \rightarrow \text{preferované vysvětlení}. ]
+
+Dvacet prioritních pracovních balíků
+Následujících 20 balíků představuje nový proveditelný plán, nikoli tvrzení, že byly dokončeny. Každý obsahuje pět hlavních podkroků a tři paralelní proudy: D = data/provenance, M = model/analýza, F = falzifikace/kontrola.
+
+WP	Pět konkrétních podkroků	Paralelní dílčí proudy
+01 Repo integrity	audit main; zafixovat baseline 207521f; archivovat deployment digest; ověřit testy; zdokumentovat Node warnings	D: manifest souborů · M: CI baseline · F: clean-clone reproduction
+02 Evidence registry v2	vytvořit schema; rozdělit article/dataset/software/patent; přidat DOI status; correction/retraction flag; evidence grade	D: metadata · M: evidence graph · F: duplicate/conflict audit
+03 Dataset registry	JSON Schema; immutable revisions; licence; asset checksum; retrieval log	D: API metadata · M: parser · F: hash mismatch test
+04 C. elegans structural graph	stáhnout WormWiring; oddělit chemical/electrical; mapovat neurons; vytvořit directed weighted graph; uložit manifest	D: raw matrices · M: graph statistics · F: alternate weighting
+05 C. elegans functional atlas	registrovat DANDI 001075; stáhnout minimální processed subset; session metadata; neuron mapping; response tensor	D: NWB assets · M: response extraction · F: held-out session
+06 EXP-009 baseline models	graph diffusion; linear state-space; masked reservoir; identity/type model; unconstrained baseline	D: fixed splits · M: nested fitting · F: matched-capacity null
+07 EXP-009 null models	degree-preserving; strength-preserving; modularity-preserving; spatial null; shuffled labels	D: 1 000+ null graphs · M: empirical null distribution · F: preregistered thresholds
+08 EXP-009 function test	neuron holdout; stimulation holdout; session holdout; response prediction; calibration	D: frozen split manifest · M: (R^2,\rho,) likelihood · F: blind final test
+09 FlyWire replication	pin snapshot; download graph tables; threshold sensitivity; cell-type annotations; graph-scale benchmark	D: v783/selected snapshot · M: topology · F: inter-threshold robustness
+10 MICrONS replication	pin datastack/materialization; small anatomical subset; functional mapping; matched pair analysis; scale-up	D: CAVE manifest · M: structure→function · F: single-mouse limitation
+11 EXP-008 re-analysis	independent input weights; prewhitening; CKA alternatives; decoder conditioning; lesion refit	D: same/new stimuli · M: CKA/SVCCA/Procrustes · F: temporal/null controls
+12 DataDecide ingest	pin HF revision; ingest metadata; parse recipes; ingest evals; build trajectory table	D: 25×14 recipes/sizes · M: mixed effects · F: recipe holdout
+13 Pythia trajectory study	choose 70M/160M; pin 8–12 checkpoints; tokenizer freeze; fixed eval set; hidden-state cache	D: branch SHA · M: temporal curves · F: checkpoint-order shuffle
+14 OLMo replication	choose OLMo 2 1B; identify intermediate checkpoints; freeze dataset/eval; repeat key hypotheses; compare architecture	D: open assets · M: replication · F: cross-family generalization
+15 Representation dynamics	CKA; Procrustes; linear decoding; logit KL; layerwise change points	D: common probes · M: alignment curves · F: label/random-model null
+16 Continual/transfer learning	old/new data mixture; replay; domain shift; negative transfer; forgetting	D: controlled corpora · M: transfer matrix · F: source-irrelevance control
+17 BioNeMo bridge	Geneformer pilot; ESM-2 pilot; Evo2 metadata; cell-type embeddings; cross-modal registry	D: scRNA/protein/DNA · M: embedding analyses · F: modality mismatch controls
+18 Time–energy–information	define dimensionless τ ratios; retention curves; token-time scale; CPU/GPU energy logs; biological energy literature	D: telemetry + literature · M: normalized efficiency · F: no joule equivalence claim
+19 Reverse inference / κB	competing hypotheses; identifiability; paired effects; FDR/Holm; external replication	D: preregistration · M: posterior/predictive tests · F: adversarial alternative models
+20 UCA 0.6 publication	regenerate results; CI; provenance report; public lab pages; independent review checklist	D: immutable artifacts · M: reproducible figures · F: clean-machine replication
+
+FlyWire a MICrONS jsou dnes dostatečně velké k testování network-scale hypotéz, ale FlyWire je z velké části strukturální snapshot jednoho mozku a MICrONS jednoho rozsáhlého myšího preparátu; proto je biologická replikace samostatný problém, který nelze vyřešit větším počtem syntetických seedů.
+
+Pythia, DataDecide a OLMo mají téměř komplementární experimentální vlastnosti: Pythia kontroluje pořadí dat a scale, DataDecide systematicky mění datové receptury a velikosti, OLMo poskytuje modernější plně otevřený training stack. Právě kombinace těchto tří zdrojů je silnější než hledání jediného „nejlepšího“ modelu.
+
+Návrh změn pro GitHub a reprodukovatelnost
+Protože v této relaci nemám oprávněný GitHub-write nástroj, žádný commit ani PR nevznikl. Doporučená větev je:
+
+research/exp009-exp010-empirical
+
+a PR:
+
+UCA 0.6 — empirical connectomics and open LLM training trajectories
+
+Současný EXP-009 by neměl být přepsán bez historie. Didaktický protipříklad je metodologicky užitečný a měl by být přesunut do research/archive/EXP-009-demonstration.md; nový research/EXP-009.md pak bude obsahovat empirický protokol. Současný EXP-009 sám správně uvádí, že dosud nepoužívá skutečný konektom ani LLM weights.
+
+Navrhovaný strom změn:
+
+text
+Zkopírovat
+research/
+  EXP-009.md
+  EXP-010.md
+  CRITICAL-SYNTHESIS.md
+  DATA-ATLAS.md
+  LLM-RESEARCH.md
+  ROADMAP.md
+
+  archive/
+    EXP-009-demonstration.md
+
+  datasets/
+    registry.jsonl
+    README.md
+
+  schemas/
+    dataset.schema.json
+    evidence.schema.json
+    result.schema.json
+
+  preregistrations/
+    EXP-009-preregistration.json
+    EXP-010-preregistration.json
+
+  results/
+    exp009/
+      README.md
+      manifest.json
+    exp010/
+      README.md
+      manifest.json
+
+analysis/
+  exp009_connectome.py
+  exp009_nulls.py
+  exp009_function.py
+  exp010_datadecide.py
+  exp010_pythia.py
+  representation_metrics.py
+  kappa_b.py
+
+scripts/
+  fetch_connectome_metadata.py
+  fetch_llm_metadata.py
+  verify_checksums.py
+  reproduce.mjs
+
+tests/
+  dataset-registry.test.mjs
+  evidence-schema.test.mjs
+  preregistration.test.mjs
+  exp009-fixture.test.mjs
+  exp010-fixture.test.mjs
+
+.github/workflows/
+  deploy.yml
+  research-ci.yml
+Velká data ani model weights nesmějí být commitovány do repozitáře. Git má obsahovat pouze manifests, checksums, immutable upstream revisions, malé fixtures a výsledkové tabulky. Raw DANDI, FlyWire/MICrONS nebo Hugging Face data mají být v lokálním cache nebo objektovém úložišti podle licencí. DANDI 001075 je například přes 4 TB, takže full download by byl pro první experiment zbytečný.
+
+research-ci.yml by měl spouštět stávající Node testy, JSON Schema validation, jednotkové testy na malých fixtures, kontrolu determinismu se seedem a dry-run parserů. Nesmí v běžném CI stahovat terabajty dat ani LLM checkpointy. Heavy jobs mají být explicitně manuální.
+
+Stávající GitHub Actions zároveň potřebují údržbu kvůli Node.js 20 warnings. Nejdříve je ale třeba ověřit podporované verze jednotlivých actions a až potom je aktualizovat; samotné varování není důvod slepě zvyšovat všechny verze.
+
+Pro každý graf v UCA 0.6 doporučuji povinný footer se čtyřmi údaji: dataset revision, analysis commit, n biological units / n seeds, status: exploratory/confirmatory. Tím se zabrání tomu, aby 32 syntetických seedů vypadalo stejně silně jako 32 nezávislých organismů.
+
+Rozhodnutí, limity a otevřené otázky
+Nejdůležitější závěr této rešerše není nový „zákon života“, ale zpřesnění toho, co UCA může reálně objevit. V biologii dnes máme dostatečně detailní data k testování vztahu struktury a funkce od C. elegans přes Drosophila po myší kortex. Ve strojovém učení máme nezvykle transparentní trénovací trajektorie Pythia, DataDecide a OLMo. To poprvé umožňuje položit stejný abstraktní dotaz oběma třídám systémů: které vlastnosti současného stavu lze predikovat z historie a struktury a které vyžadují znalost dynamiky, kontextu a intervence?
+
+Zároveň nejnovější experimentální biologie ukazuje, že paměť může zahrnovat synaptickou, transkripční a epigenetickou regulaci v různých časových měřítkách a že tyto vrstvy lze někdy kauzálně manipulovat. To ale neopravňuje sloučit DNA, proteinový stav, engram a autobiografickou zkušenost do jediné veličiny „memory“.
+
+Stejně tak veřejné LLM checkpointy neprokazují, že Transformer „vzpomíná“ způsobem biologického organismu. Umožňují však měřit vznik, retenci, změnu a transfer reprezentací během optimalizace. Funkční analogie je vědecky testovatelná; ontologická totožnost není výchozí předpoklad.
+
+Tři nejsilnější okamžitě falzifikovatelné hypotézy pro UCA 0.6 jsou proto:
+
+Struktura sama nestačí. Connectome-only model bude na held-out funkčních datech systematicky překonán modelem zahrnujícím stav/identity/context. Pokud nebude, hypotézu zamítneme.
+Historie dat zanechává měřitelný podpis v pozdější schopnosti modelu. Časné rozdíly mezi DataDecide/Pythia trajektoriemi budou predikovat některé pozdější výkony mimo fitting set. Pokud ne, hypotézu zamítneme.
+Representational similarity není ekvivalent funkční substituovatelnosti. Sítě nebo checkpointy mohou mít vysoké CKA, ale rozdílné cross-validated readouts, interventions nebo robustness. EXP-008 už poskytuje motivaci, ale jeho současný design není dostatečnou potvrzující evidencí.
+Rešerše má limity. Nebyla úplnou PRISMA systematickou review každé oblasti, některé obří datasety jsem pouze ověřil na úrovni metadata/release a nestahoval jejich assets, žádný nový biologický nebo LLM výpočetní experiment v této relaci nebyl spuštěn a nebyl proveden zápis na GitHub. Požadované specializované pluginy nebyly dostupné jako callable nástroje, takže jsem použil dostupný internetový výzkum a primární zdroje. Jakékoli budoucí checksumy musí vzniknout až ze skutečně stažených konkrétních souborů; nelze je doplnit z odhadu.
+
+Nejvyšší priorita UCA se tím mění z „další syntetické analogie“ na dvojici reprodukovatelných experimentů nad skutečnou historií systémů: EXP-009 nad strukturálně-funkčními biologickými daty a EXP-010 nad veřejnými trénovacími trajektoriemi jazykových modelů. Pokud se napříč nimi objeví stejné bezrozměrné vztahy mezi historií, retencí, adaptací, predikcí, robustností a transferem, budou to kandidáti na obecnější principy adaptivních systémů. Pokud se neobjeví, rozdíly samotné budou stejně důležitým výsledkem.
