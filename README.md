@@ -16,7 +16,7 @@ Otevři http://127.0.0.1:8000/lab/ .
 ## Struktura
 
 - `index.html`: původní aplikace v0.1 s odkazem na nový modul
-- `lab/`: časový rozpočet, EXP-002 až EXP-009; relativní čas, vícečasová paměť a kauzální identifikace
+- `lab/`: časový rozpočet, EXP-002 až EXP-010; relativní čas, vícečasová paměť a kauzální identifikace
 - `research/EXP-005.md`: protokol kauzálního benchmarku
 - `research/KNOWLEDGE-VERIFICATION.md`: pravidla ověřování poznání a řízené revize metod
 - `research/evidence.json`: výběrová evidence, omezení, zdroje
@@ -33,11 +33,17 @@ Licence nebyla dosud určena vlastníkem repozitáře. Před publikací článku
 ## Nové moduly
 - [EXP-006](lab/design.html), [EXP-007](lab/transfer.html), [EXP-008](lab/neural.html), [EXP-009](lab/synthesis.html)
 - [Kritická syntéza](research/CRITICAL-SYNTHESIS.md), [datový atlas](research/DATA-ATLAS.md), [LLM protokol](research/LLM-RESEARCH.md), [roadmap](research/ROADMAP.md)
-- Reprodukce: `node scripts/reproduce.mjs 006` (nebo 007, 008). EXP-007 používá veřejná biologická měření; ostatní nové výpočty jsou syntetické. EXP-009 je demonstrace. EXP-009A analyzuje historický strukturální konektom C. elegans; funkční neuronové záznamy a skutečné LLM zatím nevyhodnoceny.
+- Reprodukce: `node scripts/reproduce.mjs 006` (nebo 007, 008). EXP-007 používá veřejná biologická měření; EXP-006 a EXP-008 jsou syntetické. EXP-009 je demonstrace. EXP-009A analyzuje historický strukturální konektom C. elegans; EXP-010 reanalyzuje publikované evaluace Pythia, nikoli váhy nebo nový trénink. Funkční neuronové záznamy zatím nevyhodnoceny.
 
 ## Centrální archiv projektu
 - [Registr všech experimentů](research/PROJECT-REGISTER.md)
 - [Původ a historie OSVÍCENÍ](research/archive/ORIGINS.md)
 - [EXP-009A](research/EXP-009A.md) a [výsledky](research/results/exp009-structure.json)
-- [EXP-010 – rozpracovaný protokol](research/EXP-010.md)
+- [EXP-010 – protokol a výsledky](research/EXP-010.md)
 - [Kontrolní snímek a nezávislá záloha](research/archive/RECOVERY.md)
+
+## Webový archiv a predikce
+- [Rozcestník všech etap](lab/archive.html)
+- [EXP-009A – empirický konektom](lab/structure.html)
+- [EXP-010 – predikční laboratoř, vlastní CSV a syntetické scénáře](lab/forecast.html)
+- [Výsledky EXP-010](research/results/exp010-forecast.json)

@@ -24,12 +24,15 @@ jobs:
         run: |
           node --check lab/app.mjs
           node --check lab/core.mjs
+          node --check lab/forecast-ui.mjs
+          node --check lab/predictive.mjs
+          node --check analysis/exp010-forecast.mjs
           node -e "JSON.parse(require('fs').readFileSync('research/evidence.json','utf8'))"
       - name: Build static site
         run: |
           mkdir -p dist
           cp index.html dist/
-          cp -r lab research dist/
+          cp -r lab research analysis dist/
           touch dist/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
