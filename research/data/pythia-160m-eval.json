@@ -1,0 +1,200 @@
+{
+  "version": "EXP-010/data/1",
+  "status": "published-evaluation-reanalysis",
+  "repository": "EleutherAI/pythia",
+  "revision": "a19eecb807ec2c79a39ebf18108816e6ffffc1d5",
+  "license": "Upstream repository Apache-2.0; numerical evaluation fields extracted, not full evaluation files.",
+  "citation": "Biderman et al. (2023), https://proceedings.mlr.press/v202/biderman23a.html",
+  "model": "160m",
+  "steps": [
+    0,
+    13000,
+    43000,
+    83000,
+    113000,
+    143000
+  ],
+  "tasks": [
+    "arc_challenge",
+    "piqa",
+    "winogrande",
+    "sciq"
+  ],
+  "metric": "acc",
+  "rows": [
+    {
+      "model": "160m",
+      "step": 0,
+      "path": "evals/pythia-v1/pythia-160m/zero-shot/160m_step0.json",
+      "gitBlobSha": "baca91d01e65a00ef5b9f4c7ebc188e6c7850132",
+      "modelArgs": "use_accelerate=True,pretrained=EleutherAI/pythia-v1.1-160m,revision=step0",
+      "metrics": {
+        "arc_challenge": {
+          "acc": 0.23293515358361774,
+          "stderr": 0.012352507042617398,
+          "version": 0
+        },
+        "piqa": {
+          "acc": 0.5244831338411317,
+          "stderr": 0.011651830225709977,
+          "version": 0
+        },
+        "winogrande": {
+          "acc": 0.47355958958168903,
+          "stderr": 0.014032823874407234,
+          "version": 0
+        },
+        "sciq": {
+          "acc": 0.18,
+          "stderr": 0.012155153135511961,
+          "version": 0
+        }
+      }
+    },
+    {
+      "model": "160m",
+      "step": 13000,
+      "path": "evals/pythia-v1/pythia-160m/zero-shot/160m_step13000.json",
+      "gitBlobSha": "8de2bd642a1f4b20317d34accbd451fccff97595",
+      "modelArgs": "pretrained=EleutherAI/pythia-v1.1-160m,revision=step13000",
+      "metrics": {
+        "arc_challenge": {
+          "acc": 0.17150170648464164,
+          "stderr": 0.011015433283185478,
+          "version": 0
+        },
+        "piqa": {
+          "acc": 0.6131664853101197,
+          "stderr": 0.01136309593190285,
+          "version": 0
+        },
+        "winogrande": {
+          "acc": 0.510655090765588,
+          "stderr": 0.0140492945362904,
+          "version": 0
+        },
+        "sciq": {
+          "acc": 0.77,
+          "stderr": 0.013314551335935941,
+          "version": 0
+        }
+      }
+    },
+    {
+      "model": "160m",
+      "step": 43000,
+      "path": "evals/pythia-v1/pythia-160m/zero-shot/160m_step43000.json",
+      "gitBlobSha": "528b9534560d22c6de3c3f40df2ad40947df1eff",
+      "modelArgs": "pretrained=EleutherAI/pythia-v1.1-160m,revision=step43000",
+      "metrics": {
+        "arc_challenge": {
+          "acc": 0.20051194539249148,
+          "stderr": 0.011700318050499368,
+          "version": 0
+        },
+        "piqa": {
+          "acc": 0.6354733405875952,
+          "stderr": 0.011229456510295966,
+          "version": 0
+        },
+        "winogrande": {
+          "acc": 0.5209155485398579,
+          "stderr": 0.014040185494212943,
+          "version": 0
+        },
+        "sciq": {
+          "acc": 0.775,
+          "stderr": 0.013211720158614751,
+          "version": 0
+        }
+      }
+    },
+    {
+      "model": "160m",
+      "step": 83000,
+      "path": "evals/pythia-v1/pythia-160m/zero-shot/160m_step83000.json",
+      "gitBlobSha": "63c23c32c44a2e29a08db78b2ee3513fe75769ab",
+      "modelArgs": "pretrained=EleutherAI/pythia-v1.1-160m,revision=step83000",
+      "metrics": {
+        "arc_challenge": {
+          "acc": 0.19368600682593856,
+          "stderr": 0.01154842540997854,
+          "version": 0
+        },
+        "piqa": {
+          "acc": 0.6240478781284005,
+          "stderr": 0.011301098166895727,
+          "version": 0
+        },
+        "winogrande": {
+          "acc": 0.5153906866614049,
+          "stderr": 0.014045826789783666,
+          "version": 0
+        },
+        "sciq": {
+          "acc": 0.757,
+          "stderr": 0.013569640199177443,
+          "version": 0
+        }
+      }
+    },
+    {
+      "model": "160m",
+      "step": 113000,
+      "path": "evals/pythia-v1/pythia-160m/zero-shot/160m_step113000.json",
+      "gitBlobSha": "3012f94204540d882b05f9120b6157d6b129eb44",
+      "modelArgs": "pretrained=EleutherAI/pythia-v1.1-160m,revision=step113000",
+      "metrics": {
+        "arc_challenge": {
+          "acc": 0.18344709897610922,
+          "stderr": 0.01131017017955454,
+          "version": 0
+        },
+        "piqa": {
+          "acc": 0.6229597388465724,
+          "stderr": 0.0113075697525439,
+          "version": 0
+        },
+        "winogrande": {
+          "acc": 0.5153906866614049,
+          "stderr": 0.014045826789783665,
+          "version": 0
+        },
+        "sciq": {
+          "acc": 0.721,
+          "stderr": 0.01419015011761203,
+          "version": 0
+        }
+      }
+    },
+    {
+      "model": "160m",
+      "step": 143000,
+      "path": "evals/pythia-v1/pythia-160m/zero-shot/160m_step143000.json",
+      "gitBlobSha": "b4daad67cbae4084ac8882c7870437d009ff2beb",
+      "modelArgs": "pretrained=EleutherAI/pythia-v1.1-160m,revision=step143000",
+      "metrics": {
+        "arc_challenge": {
+          "acc": 0.18771331058020477,
+          "stderr": 0.011411001314155123,
+          "version": 0
+        },
+        "piqa": {
+          "acc": 0.6273122959738846,
+          "stderr": 0.01128131833289774,
+          "version": 0
+        },
+        "winogrande": {
+          "acc": 0.5311760063141279,
+          "stderr": 0.014025142640639513,
+          "version": 0
+        },
+        "sciq": {
+          "acc": 0.741,
+          "stderr": 0.013860415257527911,
+          "version": 0
+        }
+      }
+    }
+  ]
+}
