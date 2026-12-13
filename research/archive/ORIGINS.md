@@ -37,3 +37,6 @@ Původní OSVÍCENÍ bylo převedeno do statického výzkumného webu; UCA rozš
 
 ## Hloubkový výzkum a další práce
 V předchozí konverzaci bylo oznámeno dokončení hloubkového výzkumu 12.12.2026. Úplná zpráva není v tomto repozitáři ani v dostupných souborech této kontroly; nesmí se zaměňovat za tento souhrn. Převzaté závěry: oddělit strukturu a funkci, porovnávat biologické sítě a ML pomocí kontrolních modelů, zavést provenance datasetů, využít Pythia/DataDecide a funkční data DANDI/MICrONS. Vyhledávací a vývojový plán v ROADMAP.md, DATA-ATLAS.md, LLM-RESEARCH.md, CRITICAL-SYNTHESIS.md. Doplnit úplnou zprávu až z autorizovaného exportu, po kontrole licence a soukromí.
+
+## Doplnění 2026-12-13
+Původní nedostupná zpráva byla dodána uživatelem a archivována jako [jeden celý dokument](DEEP-RESEARCH-2026-12-12.txt). Jeho shoda s dodaným textem byla ověřena. Historický souhrn výše zůstává rekonstrukcí, nikoli doslovným exportem všech konverzací. [Aktuální registr](../PROJECT-REGISTER.md) a [stav pracovních balíků](../WORK-PACKAGES.md).

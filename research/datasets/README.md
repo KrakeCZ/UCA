@@ -1,0 +1,3 @@
+# Datový registr UCA
+
+Odděluje již analyzované vstupy od kandidátů. Jedna JSON hodnota na řádek. `local` označuje skutečné soubory v repozitáři; `upstream` identifikuje přečtené konkrétní vstupy, nikoli nově vytvořený SHA-256. `registered-not-downloaded` znamená, že máme odkaz nebo metadata, ne stažená data. `analyzed-derived-only` zachovává odvozené výsledky a kontrolní součty upstream souborů; nepředstírá jejich lokální kopii. Kandidátní licence/revize převzaté z historické zprávy je nutné ověřit před dalším využitím. [Schéma](../schemas/dataset.schema.json). Kontrola: `node scripts/verify-registry.mjs`. [Všech 20 pracovních balíků](../WORK-PACKAGES.md).

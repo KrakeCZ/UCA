@@ -33,3 +33,6 @@ Dříve nalezené kandidátní zdroje, nikoli kompletní plnotextová kontrola. 
 
 ## Dodatek 2026-12-12 (novější stav)
 Původní syntéza výše je historický stav z 11.12. Nově EXP-009A analyzuje historickou strukturální reciprocitu C. elegans: vyšší než stupňově zachovávající null, ale citlivá na práh a bez funkční interpretace. Viz [protokol](EXP-009A.md) a [archiv](results/exp009-structure.json). EXP-010 je zatím návrh, bez potvrzené analýzy skutečných LLM. Aktuální stav všech modulů v [registru](PROJECT-REGISTER.md).
+
+## Nová empirická evidence 2026-12-13
+[EXP-009B](EXP-009B.md): 77 pozorovaných překryvů chemických a reportovaných funkčních hran při prahu 1, null mean 50.09375; práh 5: 19 vs 12.75. Popisná asociace, nikoli citlivost, kauzalita ani test stavu a kontextu. [EXP-010](EXP-010.md): 16 pozdějších skóre v 8 řadách; baseline poslední hodnoty (MAE 1.0618 procentního bodu) překonala log trend i saturační model v tomto pilotu. Historie nemusí zlepšit konkrétní predikci. Hypotézy z [plné zprávy](archive/DEEP-RESEARCH-2026-12-12.txt) vyžadují nezávislé holdouty. Popisná kappa, varianta s SE a párový efekt jsou oddělené v [kódu](../analysis/kappa-b.mjs).

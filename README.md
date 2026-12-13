@@ -33,7 +33,7 @@ Licence nebyla dosud určena vlastníkem repozitáře. Před publikací článku
 ## Nové moduly
 - [EXP-006](lab/design.html), [EXP-007](lab/transfer.html), [EXP-008](lab/neural.html), [EXP-009](lab/synthesis.html)
 - [Kritická syntéza](research/CRITICAL-SYNTHESIS.md), [datový atlas](research/DATA-ATLAS.md), [LLM protokol](research/LLM-RESEARCH.md), [roadmap](research/ROADMAP.md)
-- Reprodukce: `node scripts/reproduce.mjs 006` (nebo 007, 008). EXP-007 používá veřejná biologická měření; EXP-006 a EXP-008 jsou syntetické. EXP-009 je demonstrace. EXP-009A analyzuje historický strukturální konektom C. elegans; EXP-010 reanalyzuje publikované evaluace Pythia, nikoli váhy nebo nový trénink. Funkční neuronové záznamy zatím nevyhodnoceny.
+- Reprodukce: `node scripts/reproduce.mjs 006` (nebo 007, 008). EXP-007 používá veřejná biologická měření; EXP-006 a EXP-008 jsou syntetické. EXP-009 je demonstrace. EXP-009A analyzuje historický strukturální konektom C. elegans; EXP-010 reanalyzuje publikované evaluace Pythia, nikoli váhy nebo nový trénink. EXP-009B reanalyzuje kurátorský funkční graf a jeho anatomický překryv, nikoli raw neuronové časové řady.
 
 ## Centrální archiv projektu
 - [Registr všech experimentů](research/PROJECT-REGISTER.md)
@@ -47,3 +47,11 @@ Licence nebyla dosud určena vlastníkem repozitáře. Před publikací článku
 - [EXP-009A – empirický konektom](lab/structure.html)
 - [EXP-010 – predikční laboratoř, vlastní CSV a syntetické scénáře](lab/forecast.html)
 - [Výsledky EXP-010](research/results/exp010-forecast.json)
+
+## Úplná dodaná zpráva a reprodukce empirické fáze
+- [Původní Deep Research – celý dokument](research/archive/DEEP-RESEARCH-2026-12-12.txt)
+- [20 pracovních balíků a stav implementace](research/WORK-PACKAGES.md)
+- [Registr datasetů](research/datasets/README.md), `node scripts/verify-registry.mjs`
+- [EXP-009B](research/EXP-009B.md), [výsledky](research/results/exp009b-functional.json)
+- `node scripts/reproduce-empirical.mjs 010` (lokální výsledky); `node scripts/reproduce-empirical.mjs 009A --fetch` nebo `009B --fetch` (jen připnuté malé zdroje, ověření Git blob SHA). Výstup na stdout, porovnán s archivem.
+- [Kappa B a párový efekt](analysis/kappa-b.mjs): popisné statistiky, ne univerzální konstanta.

@@ -1,0 +1,5 @@
+// Explicitly separate null standardized residual from paired effect size.
+const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+function sampleSD(a){if(!Array.isArray(a)||a.length<2||a.some(x=>!Number.isFinite(x)))throw Error('At least two finite observations required');const m=mean(a);return Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1))}
+export function kappaB(observed,nullSamples,standardError=0){if(!Number.isFinite(observed)||!Number.isFinite(standardError)||standardError<0)throw Error('Invalid observed value or SE');const sd=sampleSD(nullSamples),mu=mean(nullSamples),denominator=Math.hypot(sd,standardError);return {observed,nullMean:mu,nullSD:sd,standardError,kappa:denominator>0?(observed-mu)/denominator:null,nNull:nullSamples.length,interpretation:'Descriptive residual relative to specified null; no p-value or universal constant.'}}
+export function pairedEffect(differences){const sd=sampleSD(differences),m=mean(differences);return {mean:m,sd,dz:sd>0?m/sd:null,n:differences.length}}
